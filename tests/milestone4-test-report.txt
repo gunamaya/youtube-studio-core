@@ -1,0 +1,44 @@
+test_action_specific_and_stale_approval (test_lifecycle.LifecycleTest.test_action_specific_and_stale_approval) ... ok
+test_quote_conflict_search_and_stale (test_milestone2.CanonTests.test_quote_conflict_search_and_stale) ... ok
+test_401_stops_and_no_second_request (test_milestone2.GatewayTests.test_401_stops_and_no_second_request) ... ok
+test_403_no_retry (test_milestone2.GatewayTests.test_403_no_retry) ... ok
+test_budget_persists_and_refuses (test_milestone2.GatewayTests.test_budget_persists_and_refuses) ... ok
+test_mismatch_stops_before_data_read (test_milestone2.GatewayTests.test_mismatch_stops_before_data_read) ... ok
+test_reject_foreign_video (test_milestone2.GatewayTests.test_reject_foreign_video) ... ok
+test_transient_retry_and_empty_analytics (test_milestone2.GatewayTests.test_transient_retry_and_empty_analytics) ... ok
+test_intent_binds_exact_payload_and_expiry (test_milestone2.IntentTests.test_intent_binds_exact_payload_and_expiry) ... ok
+test_coverage_and_legacy_preservation (test_milestone2.ProvenanceTests.test_coverage_and_legacy_preservation) ... ok
+test_rights_unknown_blocks (test_milestone2.ProvenanceTests.test_rights_unknown_blocks) ... ok
+test_action_receipt_and_wrong_target (test_milestone3.StrictTests.test_action_receipt_and_wrong_target) ... ok
+test_changed_asset_and_missing_listening (test_milestone3.StrictTests.test_changed_asset_and_missing_listening) ... ok
+test_checkpoint_rollback_never_restores_approval_or_media (test_milestone3.StrictTests.test_checkpoint_rollback_never_restores_approval_or_media) ... ok
+test_cli_strict_default_and_refuses_incomplete_gate (test_milestone3.StrictTests.test_cli_strict_default_and_refuses_incomplete_gate) ... ok
+test_coverage_unknown_requires_bound_review (test_milestone3.StrictTests.test_coverage_unknown_requires_bound_review) ... ok
+test_full_strict_lifecycle_and_source_staleness (test_milestone3.StrictTests.test_full_strict_lifecycle_and_source_staleness) ... ok
+test_listening_is_bound_to_master (test_milestone3.StrictTests.test_listening_is_bound_to_master) ... ok
+test_rollback_refuses_changed_retained_evidence (test_milestone3.StrictTests.test_rollback_refuses_changed_retained_evidence) ... ok
+test_voice_script_hash_mismatch (test_milestone3.StrictTests.test_voice_script_hash_mismatch) ... ok
+test_missing_runtime (test_milestone4.HyperFramesTests.test_missing_runtime) ... ok
+test_pin_guard (test_milestone4.HyperFramesTests.test_pin_guard) ... ok
+test_alignment_validation (test_milestone4.ProductionTests.test_alignment_validation) ... ok
+test_invalid_inputs (test_milestone4.ProductionTests.test_invalid_inputs) ... ok
+test_real_render_mix_captions_and_qa (test_milestone4.ProductionTests.test_real_render_mix_captions_and_qa) ... ok
+test_recovery_and_cache_invalidation (test_milestone4.ProductionTests.test_recovery_and_cache_invalidation) ... ok
+test_srt_invalid (test_milestone4.ProductionTests.test_srt_invalid) ... ok
+test_two_scene_mp4 (test_render.RenderTest.test_two_scene_mp4) ... ok
+test_assets_hash (test_studio.CoreTests.test_assets_hash) ... ok
+test_config (test_studio.CoreTests.test_config) ... ok
+test_continuity (test_studio.CoreTests.test_continuity) ... ok
+test_paths (test_studio.CoreTests.test_paths) ... ok
+test_qa (test_studio.CoreTests.test_qa) ... ok
+test_release_identity (test_studio.CoreTests.test_release_identity) ... ok
+test_stale (test_studio.CoreTests.test_stale) ... ok
+test_migration_is_readonly_until_apply_and_drops_old_approval (test_v11.UpgradeTests.test_migration_is_readonly_until_apply_and_drops_old_approval) ... ok
+test_qa_artifact_and_master_binding (test_v11.UpgradeTests.test_qa_artifact_and_master_binding) ... ok
+test_stage_sequence (test_v11.UpgradeTests.test_stage_sequence) ... ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 27.649s
+
+OK
+M4 actual render benchmark: {"wall_seconds": 0.869, "cache_bytes": 220500, "output_bytes": 22577, "duration_seconds": 1.125}

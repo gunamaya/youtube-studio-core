@@ -13,3 +13,5 @@ Status: first milestone only; do not deploy as a final release.
 Do not import raw agent dumps, credentials, account IDs, channel IP or old approvals into the shared repository. Use a feature branch and PR; no force push. Keep stable release separate from development. Each implementation needs tests and explicit status: tested locally, tested live, untested, or deferred.
 
 Milestone 3: strict local lifecycle integration and manifest-only checkpoint/rollback implemented; actual media semantics, trusted owner authentication, write adapter, full deployment rollback, retries and notification delivery remain pending.
+
+Milestone 4: opt-in FFmpeg split-pass render, cache recovery, music and soft captions, media diagnostics, provider timestamp import, guarded HyperFrames wrapper implemented locally. Actual HyperFrames render, provider alignment accuracy, crossfade/burn-in, long-form benchmark and integration with strict lifecycle remain pending. M5 production packs and M6 release hardening next.

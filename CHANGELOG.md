@@ -20,3 +20,9 @@
 - Recompute canon source, provenance coverage, known voice script hash and QA evidence dependencies.
 - Human listening record bound to final master; action receipts bound to exact payload, target and expiry.
 - Hash-addressed manifest checkpoints and explicit verified-prefix rollback without restoring old approvals.
+
+## v1.1-dev milestone 4
+- Add opt-in split-pass FFmpeg video/PCM scene renderer with hash-checked cache, motion, music, soft subtitles, benchmark report and no overwrite.
+- Add structural SRT/full-decode/loudness media diagnostics and exact-audio-hash provider timing import (no transcription).
+- Add pinned preinstalled HyperFrames CLI wrapper; live runtime verification pending.
+- Seven additional local tests including real render, cache reuse/corruption, input safety, alignment and optional runtime guards.

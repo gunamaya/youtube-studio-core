@@ -34,3 +34,6 @@ See [workflows/MILESTONE2.md](workflows/MILESTONE2.md) for the optional read-onl
 
 ## Milestone 3 (development)
 New episodes use the strict narrated-stills lifecycle by default. See `workflows/MILESTONE3.md` for mandatory canon, scene provenance and human listening gates, exact-action receipts and manifest checkpoint/rollback. Legacy episodes remain unchanged. No live Muse or external write verification.
+
+## Milestone 4 (opt-in production adapters)
+See `workflows/MILESTONE4.md` for resumable FFmpeg split-pass rendering, scene-based captions, optional music mixing, objective media QA, provider timing import and a guarded local HyperFrames CLI wrapper. Existing renderer remains supported. HyperFrames live rendering and transcription provider integrations are not tested or bundled. Strict lifecycle and human approval still apply.
