@@ -41,10 +41,22 @@ def _reject_symlink(path, label):
 def _source_revision(repo_root):
     version_file = Path(repo_root) / "VERSION"
     version = version_file.read_text(encoding="utf-8").strip() if version_file.is_file() else "unknown"
-    revision = subprocess.run(["git", "-C", str(repo_root), "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
+    try:
+        revision = subprocess.run(
+            ["git", "-C", str(repo_root), "rev-parse", "HEAD"],
+            capture_output=True, text=True, check=False,
+        )
+    except OSError:
+        return version, "archive"
     if revision.returncode != 0 or not re.fullmatch(r"[0-9a-f]{40}", revision.stdout.strip()):
         return version, "archive"
-    status = subprocess.run(["git", "-C", str(repo_root), "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True, check=False)
+    try:
+        status = subprocess.run(
+            ["git", "-C", str(repo_root), "status", "--porcelain", "--untracked-files=no"],
+            capture_output=True, text=True, check=False,
+        )
+    except OSError:
+        return version, "working-tree-state-unknown"
     if status.returncode != 0 or status.stdout.strip():
         return version, "working-tree-dirty"
     return version, revision.stdout.strip()
