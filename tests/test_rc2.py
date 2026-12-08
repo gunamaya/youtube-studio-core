@@ -133,6 +133,15 @@ class MuseSkillInstallerTests(unittest.TestCase):
         again = muse_skill_installer.install(self.root, self.workspace)
         self.assertTrue(again["idempotent"])
         self.assertIsNone(again["transaction"])
+        transaction = Path(result["transaction"])
+        manifest = json.loads(transaction.read_text())
+        for record in manifest["records"]:
+            record["state"] = "installing"  # simulate a crash after the staged directory was moved
+        transaction.write_text(json.dumps(manifest), encoding="utf-8")
+        rolled = muse_skill_installer.rollback(transaction, self.workspace)
+        self.assertTrue(rolled["rolled_back"])
+        for skill in muse_skill_installer.SKILL_NAMES:
+            self.assertFalse((self.workspace / "custom-skills" / skill).exists())
 
     def test_replace_requires_flag_and_rollback_restores_previous(self):
         first = muse_skill_installer.install(self.root, self.workspace)
@@ -147,6 +156,11 @@ class MuseSkillInstallerTests(unittest.TestCase):
         replaced = muse_skill_installer.install(self.root, self.workspace, replace=True)
         target = self.workspace / "custom-skills" / skill
         self.assertIn("Updated description", (target / "skill.yaml").read_text())
+        transaction = Path(replaced["transaction"])
+        manifest = json.loads(transaction.read_text())
+        manifest["records"][0]["state"] = "backed_up"  # simulate crash between backup and replacement
+        transaction.write_text(json.dumps(manifest), encoding="utf-8")
+        shutil.rmtree(target)
         rollback = muse_skill_installer.rollback(replaced["transaction"], self.workspace)
         self.assertTrue(rollback["rolled_back"])
         self.assertIn(f"Description for {skill}", (target / "skill.yaml").read_text())

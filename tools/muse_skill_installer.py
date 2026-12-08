@@ -204,7 +204,13 @@ def install(repo_root, workspace, replace=False, dry_run=False):
         for item, record in zip(changes, records):
             target = item["target"]
             if item["action"] == "replace":
+                record["state"] = "backing_up"
+                _write_json(manifest_path, manifest)
                 os.replace(target, workspace / record["backup"])
+                record["state"] = "backed_up"
+                _write_json(manifest_path, manifest)
+            record["state"] = "installing"
+            _write_json(manifest_path, manifest)
             os.replace(staged[item["name"]], target)
             record["state"] = "applied"
             _write_json(manifest_path, manifest)
@@ -268,8 +274,9 @@ def rollback(transaction, workspace):
     if manifest.get("status") == "rolled_back":
         return {"rolled_back": True, "already_rolled_back": True, "transaction": str(transaction_path)}
     target_root = workspace / "custom-skills"
+    recoverable = {"backing_up", "backed_up", "installing", "applied"}
     for record in reversed(manifest.get("records", [])):
-        if record.get("state") != "applied":
+        if record.get("state") not in recoverable:
             continue
         name = record["name"]
         require(name in SKILL_NAMES, "unknown skill in transaction")
@@ -283,16 +290,24 @@ def rollback(transaction, workspace):
             require(_within(backup, backup_root), "backup path escaped backup root")
             _reject_symlink(backup, f"backup for {name}")
         if target.exists():
-            require(
-                _digest_directory(target) == record["installed_sha256"],
-                f"refusing rollback; installed skill changed after transaction: {name}",
-            )
-            shutil.rmtree(target)
+            current = _digest_directory(target)
+            if current == record["installed_sha256"]:
+                shutil.rmtree(target)
+            elif record.get("previous_exists") and current == record.get("previous_sha256"):
+                # Crash happened before the old directory was moved to backup.
+                pass
+            else:
+                raise ValueError(f"refusing rollback; installed skill changed after transaction: {name}")
         if record.get("previous_exists"):
-            require(backup is not None and backup.is_dir() and not backup.is_symlink(),
-                    f"previous skill backup missing: {name}")
-            require(not target.exists(), f"rollback target unexpectedly exists: {name}")
-            os.replace(backup, target)
+            if backup is not None and backup.is_dir() and not backup.is_symlink():
+                require(not target.exists(), f"rollback target unexpectedly exists: {name}")
+                os.replace(backup, target)
+            else:
+                require(
+                    target.is_dir() and _digest_directory(target) == record.get("previous_sha256"),
+                    f"previous skill backup missing: {name}",
+                )
+        record["state"] = "rolled_back"
     manifest["status"] = "rolled_back"
     _write_json(transaction_path, manifest)
     return {"rolled_back": True, "transaction": str(transaction_path)}
