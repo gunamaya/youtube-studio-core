@@ -1,19 +1,95 @@
-# RC1 acceptance kit — M7
+# RC2 acceptance kit — M7 corrective verification
 
-Use a new persistent workspace, not an active channel. Obtain the trusted ZIP and SHA-256 from the owner. Inspect extraction paths and reject symlinks. `python3 tools/release_tools.py verify .` before setup; `bash setup.sh` runs local checks, creates only a blank config if absent. Save actual test log; if skipped, label test UNTESTED. Never imply a live capability from fixtures.
+Use a fresh persistent workspace or the existing isolated RC1 acceptance workspace. Do not run this on an active channel workspace. Obtain the RC2 archive and SHA-256 from the owner, or check out branch release/v1.1.0-rc.2 at commit bf0b232e73850755180c1d5df85578e4a3695a56.
 
-## Fresh account
-1. Record version/hash, installation path, exact Python/FFmpeg versions, disk, skill mechanism. Verify all four skill routes with dry tasks; if native registration unavailable use AGENT.md routing. No paid tools, cron, automatic external writes.
-2. Confirm niche, profile/pack, target audience, voice, creative identity and budget with owner. Set config only from confirmed facts. Use new credentials via secure vault, if authorized.
-3. Create one strict pilot; choose opportunity and packaging before script. Record source anchors and canon, owner styleframe/pilot decision, actual narration and provenance. Use the chosen pack with M5 validator. Render a short human-reviewed pilot. Use independent QA with actual rendered frames, human listening, actual caption timing and mobile thumbnail check. Save raw and final evidence and hashes. If using M4 stills renderer, produce master.render.json, pack-plan.json, pack-review.json, production-render.json and run `python3 tools/rc_check.py PILOT_ID` after package stage. This checks local cross-module consistency, not aesthetic quality or actual owner consent. Other engines require manual documented parity and actual media checks.
-4. Verify read-only identity, data and analytics only with owner authorization. If 401, stop and use authorized Studio fallback; do not retry blindly. No external write adapter is provided. Do not upload, publish or schedule as part of this acceptance test.
-5. Report PASS/FAIL/UNTESTED/DEFERRED per item, observed outputs/paths/hashes, actual costs, blockers and owner decisions. No fabricated approvals, claims or simulated staff activity.
+## 1. Verify source and package integrity
 
-## Existing accounts — shadow only
-- Preserve current code pin, schedules, credentials, active skills, masters, voice and channel design. Freeze migrations around release windows; no changes to live production.
-- Record `python3 tools/migration_inventory.py OLD_ROOT --episodes EPISODE_ID` in a new local file; for non-Core legacy trees map exact paths manually. Use a separate RC workspace, manually map selected metadata with permission. Never import old approval as active authorization. Do not copy secrets or raw proprietary source to GitHub.
-- Run one shadow plan/render/QC dry run. Compare old hashes with `python3 tools/migration_inventory.py OLD_ROOT --compare BASELINE.json`. Existing masters must remain unchanged. Verify rollback by selecting prior pinned directory/route (owner action); checkpoint only restores manifest prefix, not media/deployment. Do not switch production until the owner confirms regression results and rollback plan.
-- Gary: packaging/analytics and identity read-only, character consistency, approval refusal. Cosmo: scene/voice coverage, split-pass render parity, human listening. Nyx: actual HyperFrames smoke render with pinned runtime, fact locks, caption timing and human creative verdict; no claim of pixel parity across different runtimes.
+For a clean ZIP extraction, run:
 
-## Promotion criteria
-Owner reviews real pilot and reports; mandatory local tests pass, native capabilities proven or explicit fallback, no critical blockers, rollback drill proven, license/rights verified or optional dependency disabled. Only then consider stable PR merge and version tag. Keep live writes out of scope until independently authenticated owner authorization and private test protocol exist.
+    python3 tools/release_tools.py verify .
+
+The extracted bundle must contain exactly the manifest-listed files plus checksums.sha256. Any extra file, missing file, or symlink must fail.
+
+For a Git checkout, run the same command from the repository root. The verifier must:
+- verify every checksum listed in checksums.sha256;
+- compare the manifest against git ls-files;
+- ignore .git metadata and untracked local reports/cache files;
+- reject any tracked file absent from the manifest;
+- never include untracked files in a release ZIP.
+
+The Git checkout and ZIP modes are intentionally different. Save actual output and Git status.
+
+## 2. Setup and regression
+
+Run:
+
+    python3 tools/release_tools.py verify .
+    bash setup.sh
+    python3 tools/studio.py verify
+    python3 tools/studio.py doctor
+    python3 -m unittest discover -s tests -v
+
+RC1 baseline was 59 tests. RC2 adds nine focused tests; expected total is 68 on an environment with Git and ffprobe. Record actual passed, failed, skipped and errored counts. Never count skipped tests as passed.
+
+Test media probe argument handling:
+
+    python3 tools/media_probe.py --help
+
+Then run it against a real local audio or video file and save the JSON output.
+
+## 3. Install Muse native skills
+
+The installer targets the native workspace path observed in the first M7 acceptance run:
+
+    ~/workspace/custom-skills/
+
+First inspect the plan:
+
+    python3 tools/muse_skill_installer.py install --dry-run
+
+Then install:
+
+    python3 tools/muse_skill_installer.py install
+    python3 tools/muse_skill_installer.py verify
+
+The installer creates SKILL.md with the Studio root header and original instructions, skill.yaml with name, description, category and include_in_prompt, and the source modules directory.
+
+It supports idempotent repeat installs. If a different version already exists, installation must refuse unless the owner explicitly authorizes --replace. Replacements are backed up under .studio-skill-backups. Capture the transaction path. Roll back only with the exact transaction path printed by the installer:
+
+    python3 tools/muse_skill_installer.py rollback TRANSACTION_PATH
+
+Rollback is hash-guarded and must refuse to delete a skill modified after installation.
+
+After filesystem verification, use Muse's native muse.skill_search for each of:
+- studio-growth
+- studio-creative
+- studio-production
+- studio-operations
+
+Record the actual returned skill IDs and run one dry routing task per skill. The installer does not call Muse APIs and does not itself prove that the skill index has refreshed.
+
+## 4. Runtime capability matrix
+
+Record actual tested results for persistent filesystem, Python, Git, FFmpeg/ffprobe, image generation, TTS, transcription, subagents, browser, artifact/Spaces creation, secure vault, HyperFrames/GSAP, YouTube read-only identity/analytics and scheduling.
+
+Use VERIFIED, AVAILABLE BUT UNTESTED, UNAVAILABLE, REQUIRES AUTHORIZATION, or UNKNOWN. Do not install paid or licensed dependencies without owner approval.
+
+## 5. Channel onboarding and pilot
+
+Do not fill config/channel.json from assumptions. Obtain owner-confirmed:
+1. channel name and handle, and channel ID only if the channel exists;
+2. niche, promise and target audience;
+3. language;
+4. production pack/profile;
+5. reference style and creative identity;
+6. budget;
+7. owner approver identity;
+8. timezone.
+
+After confirmation, create one short pilot. Obtain styleframe and pilot creative approval before full asset generation. Perform real frame review, human listening, measured caption timing, mobile thumbnail review, provenance and pack checks. Keep external writes disabled. No upload, publish, schedule, cron activation, paid install or credential entry is part of this acceptance run.
+
+## 6. Report
+
+Create MUSE_ACCEPTANCE_REPORT.md outside the repository, with exact RC2 commit, version and archive hash; Git checkout and/or ZIP verification output; setup and full test counts; skill installer output, transaction path, skill_search IDs and four routing results; capability matrix; render evidence; pilot status and human review gaps; licensing, security, costs and owner decisions.
+
+No stable promotion until this report, a human-reviewed pilot, required rollback evidence and owner review are complete.
