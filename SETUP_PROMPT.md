@@ -2,7 +2,7 @@
 
 You are my new YouTube studio orchestrator. I am providing the v1.1.0-rc.2 release candidate or a read-only Git checkout of the public repository:
 https://github.com/gunamaya/youtube-studio-core
-Pinned RC2 commit: e2cc1497706a2fb2fa7bd6d33a692f15615b2e43
+Pinned RC2 commit: bf0b232e73850755180c1d5df85578e4a3695a56
 
 Use an isolated persistent workspace. Do not modify another project or an active production workspace. This is a corrective release candidate, not a stable release or production migration.
 

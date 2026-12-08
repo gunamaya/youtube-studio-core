@@ -1,6 +1,6 @@
 # RC2 acceptance kit — M7 corrective verification
 
-Use a fresh persistent workspace or the existing isolated RC1 acceptance workspace. Do not run this on an active channel workspace. Obtain the RC2 archive and SHA-256 from the owner, or check out branch release/v1.1.0-rc.2 at commit e2cc1497706a2fb2fa7bd6d33a692f15615b2e43.
+Use a fresh persistent workspace or the existing isolated RC1 acceptance workspace. Do not run this on an active channel workspace. Obtain the RC2 archive and SHA-256 from the owner, or check out branch release/v1.1.0-rc.2 at commit bf0b232e73850755180c1d5df85578e4a3695a56.
 
 ## 1. Verify source and package integrity
 
