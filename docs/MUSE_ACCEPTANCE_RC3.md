@@ -13,7 +13,7 @@ Use an isolated persistent workspace. Preserve the RC1 and RC2 reports/logs. Do 
     git status --short
     cat VERSION
 
-Record the exact commit. The working tree should be clean except for the preserved, untracked RC1 report if that report is still inside the checkout.
+Record the exact commit. Tracked source files must be clean. Untracked local reports and caches are excluded from the source revision pin and release payload.
 
 ## 2. Verify release integrity and build
 
@@ -37,7 +37,7 @@ Do not use an archive hash from a different checkout or a locally edited copy.
     python3 tools/studio.py doctor
     python3 -m unittest discover -s tests -v
 
-Expected baseline: 71 tests on an environment with Git and ffprobe. Record passed, failed, skipped and errors separately. No skipped test counts as passed. The full suite must run on both the source checkout and the clean install if practical.
+Expected baseline: 72 tests on an environment with Git and ffprobe. Record passed, failed, skipped and errors separately. No skipped test counts as passed. The full suite must run on both the source checkout and the clean install if practical.
 
 ## 4. Muse skill installer — preserve the active RC1 registration
 

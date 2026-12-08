@@ -6,13 +6,13 @@ Status: release candidate only. RC3 responds to the actual Muse M7 RC2 acceptanc
 
 1. **D1 — stale manifest hashes:** regenerate the manifest entries for every changed/new file from the exact contents committed on this branch. The previous RC2 manifest had incorrect hashes for tests/test_rc2.py and tools/muse_skill_installer.py.
 2. **D2 — non-Git build regression:** release_tools.build now uses a source-tree validator for non-Git directories. It verifies all manifest hashes, excludes only explicitly documented workspace artefacts (state, episodes, logs, local config, caches and generated media), and rejects symlinks or any unknown extra file. Git checkouts still require exact tracked-file parity. Extracted ZIP bundles remain strict and reject every extra file.
-3. **D5 — Muse skill metadata and upgrade preview:** generated registrations now include the display title in skill.yaml and a SKILL.md header with workspace root, source version and clean Git commit. A source archive is labelled as such; a dirty checkout is never represented as a clean pinned commit. A dry-run against an existing different skill reports replace_requires_approval without writing. Actual replacement still requires --replace.
+3. **D5 — Muse skill metadata and upgrade preview:** generated registrations now include the display title in skill.yaml and a SKILL.md header with workspace root, source version and clean Git commit. A source archive is labelled as such; a checkout with tracked changes is never represented as a clean pinned commit. Untracked local acceptance reports do not invalidate a clean tracked source revision. A dry-run against an existing different skill reports replace_requires_approval without writing. Actual replacement still requires --replace.
 
 ## Regression coverage
 
 - The previous 68-test suite is retained.
-- Three RC3 tests cover safe exclusion of known workspace artefacts, rejection of arbitrary extras and symlinks, and a non-mutating replacement preview.
-- Expected full suite: 71 tests when Git and ffprobe are available. Run it in Muse; do not claim acceptance from focused tests alone.
+- Four RC3 tests cover safe exclusion of known workspace artefacts, rejection of arbitrary extras and symlinks, and a non-mutating replacement preview.
+- Expected full suite: 72 tests when Git and ffprobe are available. Run it in Muse; do not claim acceptance from focused tests alone.
 
 ## Muse acceptance
 

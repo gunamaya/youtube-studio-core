@@ -44,7 +44,7 @@ def _source_revision(repo_root):
     revision = subprocess.run(["git", "-C", str(repo_root), "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
     if revision.returncode != 0 or not re.fullmatch(r"[0-9a-f]{40}", revision.stdout.strip()):
         return version, "archive"
-    status = subprocess.run(["git", "-C", str(repo_root), "status", "--porcelain"], capture_output=True, text=True, check=False)
+    status = subprocess.run(["git", "-C", str(repo_root), "status", "--porcelain", "--untracked-files=no"], capture_output=True, text=True, check=False)
     if status.returncode != 0 or status.stdout.strip():
         return version, "working-tree-dirty"
     return version, revision.stdout.strip()

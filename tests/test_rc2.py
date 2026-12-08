@@ -197,6 +197,22 @@ class MuseSkillInstallerTests(unittest.TestCase):
         self.assertFalse(result["writes_performed"])
         self.assertEqual(skill_file.read_bytes(), changed)
 
+    @unittest.skipUnless(shutil.which("git"), "git required")
+    def test_source_revision_ignores_untracked_acceptance_report(self):
+        subprocess.run(["git", "-C", str(self.root), "init", "-q"], check=True)
+        subprocess.run(["git", "-C", str(self.root), "config", "user.name", "Muse RC3 Test"], check=True)
+        subprocess.run(["git", "-C", str(self.root), "config", "user.email", "rc3-test@example.invalid"], check=True)
+        subprocess.run(["git", "-C", str(self.root), "add", "-A"], check=True)
+        subprocess.run(["git", "-C", str(self.root), "commit", "-qm", "fixture"], check=True)
+        expected_commit = subprocess.check_output(
+            ["git", "-C", str(self.root), "rev-parse", "HEAD"], text=True
+        ).strip()
+        (self.root / "MUSE_ACCEPTANCE_REPORT.md").write_text("local report\n", encoding="utf-8")
+        self.assertEqual(
+            muse_skill_installer._source_revision(self.root),
+            ("1.1.0-rc.3", expected_commit),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
