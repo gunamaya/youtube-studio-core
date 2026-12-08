@@ -1,5 +1,3 @@
-# Offline test report — v1.1-dev milestone 2
+# Milestone 3 local test report
 
-2026-12-08: `python3 -m unittest discover -s tests -v` completed with **22/22 tests passing** in 18.529 seconds, including actual two-scene FFmpeg MP4 rendering, legacy lifecycle, manifest migration, QA artifact binding and the 10 new milestone-2 tests. See tests/milestone2-test-report.txt for the command output.
-
-The new gateway was tested with mocked HTTP responses (401, 403, 429, 503, identity mismatch, foreign video, persisted local attempt budget and empty analytics). Provenance, canon and intent tests use synthetic fixtures. This does not establish working Muse vault auth, live YouTube integration, real voice alignment or human creative review. New modules are additive shadow-test modules; the old release gate remains unchanged. No write API is implemented. Do not deploy to live production from this branch.
+31 tests passed (22 prior + 9 new strict-lifecycle tests). Includes original real FFmpeg smoke render, mocked GET-only gateway, synthetic lifecycle and M3 CLI/receipt/rollback fixtures. See tests/milestone3-test-report.txt. Synthetic QA/media fixtures are not proof of human listening or actual production video quality. No Muse registration, live OAuth, external write, legacy account migration, HyperFrames runtime or full deployment rollback tested. Checkpoint recovery is manifest-only, not media restoration.

@@ -31,3 +31,6 @@ Optional convenience bootstrap: `bash setup.sh` from the extracted root performs
 
 ## Milestone 2 additions
 See [workflows/MILESTONE2.md](workflows/MILESTONE2.md) for the optional read-only gateway, provenance v2, canon index and action-intent helpers. These are additive shadow-test modules, not wired-in release gates. No write adapter or trusted owner authentication is included. The original v1.1-dev lifecycle remains compatible.
+
+## Milestone 3 (development)
+New episodes use the strict narrated-stills lifecycle by default. See `workflows/MILESTONE3.md` for mandatory canon, scene provenance and human listening gates, exact-action receipts and manifest checkpoint/rollback. Legacy episodes remain unchanged. No live Muse or external write verification.

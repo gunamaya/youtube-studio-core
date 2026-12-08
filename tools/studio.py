@@ -40,15 +40,21 @@ def cfg():
     return c
 def ep(id):
     require(re.fullmatch(r'[a-z0-9][a-z0-9-]{0,63}',id),'invalid episode id');return safe(ROOT,'episodes/'+id)
-def evidence(p,stage):
+def is_strict(m):
+    require(m.get('gate_policy') in (None,'strict-m3'),'unknown gate policy')
+    return m.get('gate_policy')=='strict-m3'
+def evidence(p,stage,strict=False):
     result={}
     for rel in STAGES[stage]:
         f=safe(p,rel);require(f.is_file() and f.stat().st_size>0,f'missing {rel}');result[rel]=digest(f)
+    if strict:
+        from strict_lifecycle import check_stage
+        result.update(check_stage(p,stage))
     return result
 def current(p,m):
     require(m.get('schema_version')==SCHEMA_VERSION,'legacy manifest; run migration planner')
     require(list(m['completed'])==list(STAGES)[:len(m['completed'])],'invalid stage sequence')
-    for s,old in m['completed'].items():require(evidence(p,s)==old,f'{s} evidence changed; reopen stage')
+    for s,old in m['completed'].items():require(evidence(p,s,is_strict(m))==old,f'{s} evidence changed; reopen stage')
 def continuity(p):
     a=load(p/'continuity.json');seen={}
     for lock in a['locks']:
@@ -100,12 +106,14 @@ def out(obj):print(json.dumps(obj,indent=2,ensure_ascii=False))
 def main():
     a=argparse.ArgumentParser();sub=a.add_subparsers(dest='cmd',required=True)
     for k in ['doctor','verify','check-config']:sub.add_parser(k)
-    for k in ['new','status','advance','reopen','continuity','asset','approve','preflight']:
+    for k in ['new','status','advance','reopen','continuity','asset','approve','preflight','checkpoint','rollback']:
         s=sub.add_parser(k);s.add_argument('episode')
+        if k=='new':s.add_argument('--legacy-shadow',action='store_true')
+        if k=='rollback':s.add_argument('checkpoint_sha256');s.add_argument('--apply',action='store_true')
         if k in ['advance','reopen']:s.add_argument('stage',choices=list(STAGES))
         if k=='asset':s.add_argument('record',help='JSON metadata relative to episode; hash added automatically')
-        if k in ['approve','preflight']:s.add_argument('--action',required=True,choices=ACTIONS)
-        if k=='approve':s.add_argument('--owner-reference',required=True);s.add_argument('--fingerprint',required=True)
+        if k in ['approve','preflight','checkpoint','rollback']:s.add_argument('--action',required=True,choices=ACTIONS)
+        if k=='approve':s.add_argument('--owner-reference',required=True);s.add_argument('--fingerprint',required=True);s.add_argument('--expires-at')
     s=sub.add_parser('fingerprint');s.add_argument('episode')
     x=a.parse_args()
     if x.cmd=='doctor':
@@ -119,15 +127,19 @@ def main():
     if x.cmd=='check-config':out({'valid':True,'profile':c['profile']});return
     p=ep(x.episode);mp=p/'manifest.json'
     if x.cmd=='new':
-        p.mkdir(parents=True,exist_ok=False);save(mp,{'id':x.episode,'schema_version':SCHEMA_VERSION,'completed':{},'history':[{'event':'created','at':now()}]});save(p/'assets.json',[]);save(p/'continuity.json',{'locks':[],'conflicts':[]});out({'created':str(p)});return
+        p.mkdir(parents=True,exist_ok=False);save(mp,{'id':x.episode,'schema_version':SCHEMA_VERSION,**({} if x.legacy_shadow else {'gate_policy':'strict-m3'}),'completed':{},'history':[{'event':'created','at':now()}]});save(p/'assets.json',[]);save(p/'continuity.json',{'locks':[],'conflicts':[]});out({'created':str(p)});return
     m=load(mp)
     require(m.get('schema_version')==SCHEMA_VERSION,'legacy manifest; run migration planner')
+    strict=is_strict(m)
+    if x.cmd in ('checkpoint','rollback'):
+        import strict_lifecycle as gates
+        out(gates.checkpoint(p,m) if x.cmd=='checkpoint' else gates.rollback(p,m,x.checkpoint_sha256,x.apply));return
     if x.cmd=='status':
         stale=[]
         for s in m['completed']:
-            try:require(evidence(p,s)==m['completed'][s],'changed')
-            except (ValueError,OSError):stale.append(s)
-        out({'episode':m['id'],'channel':c['name'],'completed':list(m['completed']),'next':next((s for s in STAGES if s not in m['completed']),None),'stale':stale,'history':m['history']});return
+            try:require(evidence(p,s,strict)==m['completed'][s],'changed')
+            except (ValueError,KeyError,TypeError,OSError):stale.append(s)
+        out({'episode':m['id'],'channel':c['name'],'completed':list(m['completed']),'next':next((s for s in STAGES if s not in m['completed']),None),'stale':stale,'gate_policy':m.get('gate_policy','legacy'),'recovery_stage':stale[0] if stale else None,'history':m['history']});return
     if x.cmd=='continuity':out({'locks':continuity(p)});return
     if x.cmd=='asset':
         require('assets' not in m['completed'],'reopen assets first');a=load(p/'assets.json');v=load(safe(p,x.record));v['sha256']=digest(safe(p,v['path']));v.setdefault('created_at',now())
@@ -137,7 +149,7 @@ def main():
         require(x.stage in m['completed'],'stage not complete');i=list(STAGES).index(x.stage);m['completed']={s:v for s,v in m['completed'].items() if list(STAGES).index(s)<i};m['history'].append({'event':'reopened','stage':x.stage,'at':now()});save(mp,m);out(m);return
     if x.cmd=='advance':
         current(p,m);require(x.stage==next((s for s in STAGES if s not in m['completed']),None),'stage out of order')
-        ev=evidence(p,x.stage)
+        ev=evidence(p,x.stage,strict)
         if x.stage=='script':continuity(p)
         if x.stage=='assets':assets(p)
         if x.stage=='qa':qa(p,c)
@@ -153,11 +165,18 @@ def main():
     if x.action=='publish_public':require(release(p,c)['privacy']=='public','release privacy mismatch')
     if x.cmd=='approve':
         require(x.fingerprint==fp and text(x.owner_reference),'wrong fingerprint or missing owner consent reference')
-        rec={'event':'approval_recorded','action':x.action,'fingerprint':fp,'owner':c['owner_identity'],'owner_reference':x.owner_reference,'at':now()};m['history'].append(rec);save(mp,m);out(rec);return
+        rec={'event':'approval_recorded','action':x.action,'fingerprint':fp,'owner':c['owner_identity'],'owner_reference':x.owner_reference,'at':now()}
+        if strict:
+            from strict_lifecycle import record_receipt
+            rec.update(record_receipt(p,c,fp,x.action,x.video_id,x.owner_reference,x.expires_at))
+        m['history'].append(rec);save(mp,m);out(rec);return
     if x.cmd=='preflight':
         history=m['history'];last=max((i for i,v in enumerate(history) if v['event']=='reopened'),default=-1)
         require(any(v.get('event')=='approval_recorded' and v.get('action')==x.action and v.get('fingerprint')==fp and v.get('owner')==c['owner_identity'] for v in history[last+1:]),'no current action approval record')
-        out({'local_preflight':'PASS','fingerprint':fp,'action':x.action,'external_write_performed':False,'required_next':'independently verify owner consent and live channel identity; manual or authorized route only'})
+        if strict:
+            from strict_lifecycle import validate_receipt
+            validate_receipt(p,c,fp,x.action,x.video_id,history[last+1:])
+        out({'local_preflight':'PASS','gate_policy':m.get('gate_policy','legacy'),'external_write_authorized':False,'fingerprint':fp,'action':x.action,'external_write_performed':False,'required_next':'independently verify owner consent and live channel identity; manual or authorized route only'})
 if __name__=='__main__':
     try:main()
     except (ValueError,KeyError,TypeError,OSError) as e:print('BLOCKED: '+str(e),file=sys.stderr);sys.exit(2)

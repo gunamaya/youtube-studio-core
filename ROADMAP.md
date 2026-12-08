@@ -11,3 +11,5 @@ Status: first milestone only; do not deploy as a final release.
 7. Pending: fresh Muse installation and isolated integration tests by owner-authorized agents, human-approved pilot, release review.
 
 Do not import raw agent dumps, credentials, account IDs, channel IP or old approvals into the shared repository. Use a feature branch and PR; no force push. Keep stable release separate from development. Each implementation needs tests and explicit status: tested locally, tested live, untested, or deferred.
+
+Milestone 3: strict local lifecycle integration and manifest-only checkpoint/rollback implemented; actual media semantics, trusted owner authentication, write adapter, full deployment rollback, retries and notification delivery remain pending.

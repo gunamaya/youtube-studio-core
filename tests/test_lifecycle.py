@@ -7,7 +7,7 @@ class LifecycleTest(unittest.TestCase):
       r=Path(t);(r/'tools').mkdir();shutil.copy(ROOT/'tools/studio.py',r/'tools');(r/'config').mkdir();c=json.loads((ROOT/'config/channel.example.json').read_text());c.update(name='Demo',niche='Demo',audience='Demo',promise='Demo',owner_identity='Owner',channel_id='UC'+'a'*22,external_writes=True);(r/'config/channel.json').write_text(json.dumps(c))
       def call(*args,ok=True):
         p=subprocess.run([sys.executable,str(r/'tools/studio.py'),*args],capture_output=True,text=True);self.assertEqual(p.returncode,0 if ok else 2,p.stderr);return json.loads(p.stdout) if ok else p.stderr
-      call('new','test');p=r/'episodes/test';call('advance','test','brief',ok=False)
+      call('new','test','--legacy-shadow');p=r/'episodes/test';call('advance','test','brief',ok=False)
       import hashlib
       (p/'asset.png').write_bytes(b'synthetic asset fixture');a={'id':'asset','path':'asset.png','prompt':'fixture','provider':'local','model':'none','rights':'owned','references':[]};(p/'asset-record.json').write_text(json.dumps(a));call('asset','test','asset-record.json')
       for n in ['opportunity.md','brief.md','packaging.md','script.md','script-approval.md','design.md','storyboard.md','styleframe-approval.md','audio-plan.md','asset-review.md','master.mp4','render-log.md','thumbnail.png','captions.srt']:(p/n).write_text('synthetic gate fixture only')

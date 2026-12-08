@@ -14,3 +14,9 @@
 - Added source-anchored local canon index and conflict search.
 - Added exact-action intent and expiring local receipt helpers; no write authorization.
 - Added offline tests and shadow adoption runbook. Legacy lifecycle is unchanged; live Muse and YouTube tests remain pending.
+
+## v1.1-dev milestone 3
+- Default strict gates for new narrated-stills episodes; legacy shadow compatibility.
+- Recompute canon source, provenance coverage, known voice script hash and QA evidence dependencies.
+- Human listening record bound to final master; action receipts bound to exact payload, target and expiry.
+- Hash-addressed manifest checkpoints and explicit verified-prefix rollback without restoring old approvals.
