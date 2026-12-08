@@ -37,3 +37,6 @@ New episodes use the strict narrated-stills lifecycle by default. See `workflows
 
 ## Milestone 4 (opt-in production adapters)
 See `workflows/MILESTONE4.md` for resumable FFmpeg split-pass rendering, scene-based captions, optional music mixing, objective media QA, provider timing import and a guarded local HyperFrames CLI wrapper. Existing renderer remains supported. HyperFrames live rendering and transcription provider integrations are not tested or bundled. Strict lifecycle and human approval still apply.
+
+## M5 production packs (opt-in)
+Read `workflows/MILESTONE5.md` for selecting an original Anime Storytelling, Science Explainer or Documentary pack, filling a creative brief, validating a beat plan, mapping scene order to M4 and recording pilot/styleframe review. `tools/pack_check.py` is a planning helper, not a new skill, renderer or publishing gate. Existing profile IDs remain unchanged. Documentary is optional within general-explainer. See `packs/` for workflow, prompt patterns, brief and QA rubric. Actual media, source truth, rights, human consent and creative quality still require review.

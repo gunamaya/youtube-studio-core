@@ -1,0 +1,23 @@
+{
+  "profile": "science-shorts",
+  "label": "Science explainer",
+  "aspect": "9:16",
+  "pilot": "8–12 s containing one explanation and visible payoff",
+  "fields": [
+    "claim",
+    "unit_and_uncertainty",
+    "visual_mechanism",
+    "label_timing"
+  ],
+  "criteria": {
+    "art_direction": "Illustration-first, coherent visual language driven by the subject rather than UI decoration.",
+    "storytelling": "Question, mechanism and answer causally connected; no misleading implication.",
+    "illustration": "Anatomy, maps, scale and diagrams appropriate; stylization clearly distinguished from data.",
+    "motion": "Movement explains change, sequence or comparison; labels track objects and payoff holds long enough.",
+    "presentation": "Speech, text and visuals reinforce each other; annotations do not obscure evidence.",
+    "hook_pacing": "Hook promises a concrete answer; closing payoff understandable at normal speed.",
+    "composition": "Phone-size readability; safe zones checked against actual playback and platform controls."
+  },
+  "id": "science-explainer",
+  "schema_version": 1
+}

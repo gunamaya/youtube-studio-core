@@ -26,3 +26,8 @@
 - Add structural SRT/full-decode/loudness media diagnostics and exact-audio-hash provider timing import (no transcription).
 - Add pinned preinstalled HyperFrames CLI wrapper; live runtime verification pending.
 - Seven additional local tests including real render, cache reuse/corruption, input safety, alignment and optional runtime guards.
+
+## v1.1-dev milestone 5
+- Add original, opt-in Anime Storytelling, Science Explainer and Documentary workflow, brief and rubric packs mapped to existing profiles.
+- Add structural beat/source/timing/label-hold/render-order checks and local hash-bound pilot/styleframe review records. No automatic lifecycle change or claim of visual quality.
+- Add ten offline regression tests; actual Muse creative pilot and human approval remain pending.

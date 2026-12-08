@@ -1,0 +1,23 @@
+{
+  "profile": "general-explainer",
+  "label": "Documentary",
+  "aspect": "flexible",
+  "pilot": "20–45 s containing opening, sourced evidence and transition",
+  "fields": [
+    "evidence_claim",
+    "source_context",
+    "asset_rights",
+    "narrative_function"
+  ],
+  "criteria": {
+    "art_direction": "Consistent editorial treatment appropriate to the subject, not generic stock montage.",
+    "storytelling": "Clear thesis/question, chronological or causal coherence, evidence and context.",
+    "illustration": "Archival material is accurate and attributed; reconstruction and AI imagery clearly distinguished.",
+    "motion": "Movement directs attention to evidence, not gratuitous animation.",
+    "presentation": "Narrator is clear, fair and emotionally appropriate; music does not distort evidence.",
+    "hook_pacing": "Opening offers a truthful promise, developments reward attention and ending resolves it.",
+    "composition": "Archival labels, lower thirds, dates and captions legible and do not cover key evidence."
+  },
+  "id": "documentary",
+  "schema_version": 1
+}

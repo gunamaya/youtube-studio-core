@@ -14,3 +14,5 @@ Platform safety and owner authorization > current explicit owner decisions > con
 Start each task by reading actual channel config, capability report and episode state. Unknown means UNKNOWN, not assumed available. A failed provider is not a reason to bypass authorization. For public publishing, never infer approval from earlier approval of a draft, or from a cron. Read the exact release package and verify identity before external action. Store all execution results with timestamps and paths. Do not report simulated work as performed.
 
 For new strict-m3 episodes follow `workflows/MILESTONE3.md`. Never bypass the pinned gate policy, fabricate human listening or approval records, or treat local receipt validation as external authorization.
+
+For an owner-selected M5 pack, read `workflows/MILESTONE5.md` and the matching `packs/*/WORKFLOW.md` before creative planning. Pack checks are advisory, do not replace M3 gates, and never authenticate consent. Keep general-explainer valid without selecting documentary; do not silently change an existing profile.

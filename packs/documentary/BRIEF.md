@@ -1,0 +1,14 @@
+# Documentary creative brief template
+- Audience / promise / language:
+- Three packaging hypotheses (title, thumbnail, truthful promise):
+- Chosen hypothesis and evidence:
+- Hook / stakes or question / mechanism / payoff:
+- Narrative and visual references (source, rights, useful qualities, not copied style):
+- Source/canon records and unresolved uncertainties:
+- Three direction options when establishing a new identity:
+- Selected direction and owner decision reference:
+- Beat plan: evidence_claim, source_context, asset_rights, narrative_function; actual timings after audio lock.
+- Pilot scope: 20–45 s containing opening, sourced evidence and transition (adapt with justification).
+- Renderer and verified capability / budget:
+- Reviewer, human listening and final creative review plan:
+- Acceptance and revision limit:

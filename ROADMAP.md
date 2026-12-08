@@ -15,3 +15,5 @@ Do not import raw agent dumps, credentials, account IDs, channel IP or old appro
 Milestone 3: strict local lifecycle integration and manifest-only checkpoint/rollback implemented; actual media semantics, trusted owner authentication, write adapter, full deployment rollback, retries and notification delivery remain pending.
 
 Milestone 4: opt-in FFmpeg split-pass render, cache recovery, music and soft captions, media diagnostics, provider timestamp import, guarded HyperFrames wrapper implemented locally. Actual HyperFrames render, provider alignment accuracy, crossfade/burn-in, long-form benchmark and integration with strict lifecycle remain pending. M5 production packs and M6 release hardening next.
+
+Milestone 5: original production packs, planning templates, per-profile QA guidance and structural/hash-bound plan/review checks implemented locally. No new engine or mandatory pack gate. M6 release hardening, integration and actual pilot review remain pending.
