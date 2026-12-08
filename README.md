@@ -2,7 +2,7 @@
 A clean-room, channel-agnostic operating system for a new Muse account. Start with **SETUP_PROMPT.md**. No old account identifiers, credentials, channel IP, or third-party skill copies are required. Owner chooses channel and budget. Default: zero paid spending, no external writes, no cron.
 
 ## Development status
-Release candidate 2, not a stable release. See docs/RC2_RELEASE_NOTES.md for corrective changes. See CHANGELOG.md and ROADMAP.md. Fresh installs use manifest schema 2; v1.0 episodes require an explicit migration plan. No live Muse integration or production migration has been tested.
+Release candidate 2, not a stable release. See docs/RC2_RELEASE_NOTES.md for corrective changes. See CHANGELOG.md and ROADMAP.md. Fresh installs use manifest schema 2; v1.0 episodes require an explicit migration plan. The first M7 RC1 run verified a clean Muse environment, native skill registration, image generation, TTS and FFmpeg; RC2 acceptance and a channel pilot are still pending.
 
 ## Quick start
 1. Upload this ZIP to the new Muse account. Paste SETUP_PROMPT.md into its chat.
@@ -12,7 +12,7 @@ Release candidate 2, not a stable release. See docs/RC2_RELEASE_NOTES.md for cor
 5. Run `python3 tools/studio.py new pilot-001` then `python3 tools/studio.py status pilot-001`. Follow `workflows/LIFECYCLE.md`. Approve styleframes and a small pilot before full production. Connect YouTube read-only only with owner authorization.
 
 ## What works locally
-Python 3.10+ stdlib: package checksum verification, runtime doctor, config validation, episode scaffolding, staged evidence, asset registration, continuity checking, technical/creative gate validation, immutable package fingerprint, approval ledger, publishing preflight and read-only dashboard. Optional FFmpeg/ffprobe: deterministic still+VO render and media probe. Optional Muse connector helper: read-only identity/video/analytics after proper setup; never prints credentials. HyperFrames integration is an optional pinned wrapper, not a bundled or live-tested runtime. No tool installs itself, publishes, schedules, deletes or uploads anything. External providers and Muse registration are not tested in this environment. Human approval is recorded by the operator; a CLI record is not independent proof of owner consent. See SECURITY.md.
+Python 3.10+ stdlib: package checksum verification, runtime doctor, config validation, episode scaffolding, staged evidence, asset registration, continuity checking, technical/creative gate validation, immutable package fingerprint, approval ledger, publishing preflight and read-only dashboard. Optional FFmpeg/ffprobe: deterministic still+VO render and media probe. Optional Muse connector helper: read-only identity/video/analytics after proper setup; never prints credentials. HyperFrames integration is an optional pinned wrapper, not a bundled or live-tested runtime. No tool installs itself, publishes, schedules, deletes or uploads anything. Native skill indexing must be confirmed with Muse skill_search; external providers and YouTube access are not verified by local tests. Human approval is recorded by the operator; a CLI record is not independent proof of owner consent. See SECURITY.md.
 
 ## Layout
 - `AGENT.md`: canonical operating rules and router

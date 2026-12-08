@@ -1,6 +1,6 @@
 # RC2 acceptance kit — M7 corrective verification
 
-Use a fresh persistent workspace or the existing isolated RC1 acceptance workspace. Do not run this on an active channel workspace. Obtain the RC2 archive and SHA-256 from the owner, or check out the exact pinned RC2 branch/commit.
+Use a fresh persistent workspace or the existing isolated RC1 acceptance workspace. Do not run this on an active channel workspace. Obtain the RC2 archive and SHA-256 from the owner, or check out branch release/v1.1.0-rc.2 at commit e2cc1497706a2fb2fa7bd6d33a692f15615b2e43.
 
 ## 1. Verify source and package integrity
 
@@ -23,8 +23,8 @@ The Git checkout and ZIP modes are intentionally different. Save actual output a
 
 Run:
 
-    bash setup.sh
     python3 tools/release_tools.py verify .
+    bash setup.sh
     python3 tools/studio.py verify
     python3 tools/studio.py doctor
     python3 -m unittest discover -s tests -v

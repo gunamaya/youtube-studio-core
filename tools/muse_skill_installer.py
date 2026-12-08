@@ -111,7 +111,11 @@ def _digest_directory(directory):
         if item.is_dir():
             continue
         require(item.is_file(), f"unsupported skill entry: {item}")
-        payload[item.relative_to(directory).as_posix()] = item.read_text(encoding="utf-8")
+        try:
+            content = item.read_text(encoding="utf-8")
+        except UnicodeDecodeError as exc:
+            raise ValueError(f"non-UTF-8 file in installed skill: {item}") from exc
+        payload[item.relative_to(directory).as_posix()] = content
     return _digest_payload(payload)
 
 
@@ -309,13 +313,16 @@ def main(argv=None):
     rollback_parser.add_argument("transaction")
     rollback_parser.add_argument("--workspace", default=str(Path.home() / "workspace"))
     args = parser.parse_args(argv)
-    if args.command == "install":
-        result = install(args.repo_root, args.workspace, args.replace, args.dry_run)
-    elif args.command == "verify":
-        result = verify(args.repo_root, args.workspace)
-    else:
-        result = rollback(args.transaction, args.workspace)
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    try:
+        if args.command == "install":
+            result = install(args.repo_root, args.workspace, args.replace, args.dry_run)
+        elif args.command == "verify":
+            result = verify(args.repo_root, args.workspace)
+        else:
+            result = rollback(args.transaction, args.workspace)
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    except (OSError, UnicodeError, ValueError) as exc:
+        raise SystemExit("BLOCKED: " + str(exc))
 
 
 if __name__ == "__main__":
