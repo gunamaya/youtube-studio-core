@@ -109,6 +109,45 @@ def verify_directory(root):
     }
 
 
+WORKSPACE_EXCLUDED_DIRS = {"episodes", "state", "logs", "node_modules", "__pycache__"}
+WORKSPACE_EXCLUDED_CONFIG = {"config/channel.json", "config/capabilities.json"}
+
+
+def is_workspace_artifact(name):
+    """Recognise only documented local runtime files that must never enter a release."""
+    path = PurePosixPath(name)
+    return (
+        any(part in WORKSPACE_EXCLUDED_DIRS for part in path.parts)
+        or name in WORKSPACE_EXCLUDED_CONFIG
+        or any(part == ".env" or part.startswith(".env.") for part in path.parts)
+        or path.suffix.lower() in {".pyc", ".mp4", ".wav"}
+    )
+
+
+def verify_build_source(root):
+    """Verify manifest content and reject unknown extras, while excluding known workspace state."""
+    root = Path(root)
+    studio.require(root.is_dir() and not root.is_symlink(), "build source must be a regular directory")
+    listed = entries(root)
+    expected = set(listed) | {MANIFEST}
+    for item in root.rglob("*"):
+        studio.require(not item.is_symlink(), "symlink in build source")
+        if item.is_dir():
+            continue
+        name = item.relative_to(root).as_posix()
+        if name in expected:
+            continue
+        studio.require(item.is_file(), "unsupported build source entry: " + name)
+        studio.require(is_workspace_artifact(name), "unexpected source file: " + name)
+    return {
+        "mode": "build-source",
+        "version": (root / "VERSION").read_text(encoding="utf-8").strip(),
+        "files": len(listed),
+        "workspace_artifacts_excluded": True,
+    }
+}
+
+
 def tracked_files(root):
     """Return Git's tracked paths; untracked workspace artefacts are not release files."""
     result = subprocess.run(
@@ -160,10 +199,10 @@ def verify(root):
 def build(root, output):
     root = Path(root)
     output = Path(output)
-    if (root / ".git").exists():
+    if (root / ".git").exists() or (root / ".git").is_symlink():
         verify_checkout(root)
     else:
-        verify_directory(root)
+        verify_build_source(root)
     listed = entries(root)
     studio.require(not output.exists() and not output.is_symlink(), "output exists")
     with tempfile.TemporaryDirectory(dir=output.parent) as temp:

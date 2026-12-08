@@ -37,6 +37,17 @@ class ReleaseTests(unittest.TestCase):
         a=self.p/'a.zip';rel.build(self.root,a)
         with zipfile.ZipFile(a) as z:self.assertNotIn('state/secret',z.namelist())
 
+    def test_build_rejects_unapproved_extra_file(self):
+        (self.root/'tools/unexpected.py').write_text('not in release manifest')
+        with self.assertRaisesRegex(ValueError,'unexpected source file'):
+            rel.build(self.root,self.p/'bad.zip')
+
+    def test_build_rejects_symlink_in_ignored_workspace_state(self):
+        state=self.root/'state';state.mkdir()
+        (state/'secret').symlink_to(self.root/'AGENT.md')
+        with self.assertRaisesRegex(ValueError,'symlink in build source'):
+            rel.build(self.root,self.p/'bad.zip')
+
 class RecoveryTests(unittest.TestCase):
     def setUp(self):
         self.t=tempfile.TemporaryDirectory();self.addCleanup(self.t.cleanup);self.p=Path(self.t.name);self.now=dt.datetime(2026,1,1,tzinfo=dt.timezone.utc)

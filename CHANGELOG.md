@@ -46,3 +46,11 @@
 - Harden media_probe.py with argparse, readable usage/errors and a real-media test.
 - Add nine focused RC2 tests. The expected full suite is 68; rerun it in Muse before promotion.
 - Remain a release candidate. No channel config, credentials, external writes, cron activation or production migration.
+
+## v1.1.0-rc.3 (M7 corrective release)
+- Regenerate the RC manifest entries from the exact committed source contents, correcting the two stale RC2 hashes.
+- Fix non-Git source-tree archive builds: explicitly ignored runtime artefacts (state, episodes, logs, local config, caches and generated media) are excluded, symlinks and unknown extras still block, Git checkouts still require exact tracked-file parity, and extracted ZIP verification remains exact.
+- Make the Muse skill installer emit a display title plus source version and clean Git commit in the installed header; dirty checkouts are marked as such and source archives are labelled accordingly.
+- Make installer dry-run preview a differing existing skill as replace_requires_approval without writing. Actual replacement still requires the explicit --replace flag; the RC1 active installation must not be overwritten without owner approval.
+- Add three RC3 regression tests for safe source-tree exclusions, rejection of unapproved extras/symlinks, and non-mutating replacement preview. Expected full suite: 71 tests.
+- Remain a release candidate. No channel config, credentials, external writes, cron activation or production migration.

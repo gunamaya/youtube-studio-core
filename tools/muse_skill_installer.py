@@ -10,11 +10,18 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import uuid
 from datetime import datetime, timezone
 from pathlib import Path
 
 SKILL_NAMES = ("studio-growth", "studio-creative", "studio-production", "studio-operations")
+SKILL_TITLES = {
+    "studio-growth": "Studio Growth",
+    "studio-creative": "Studio Creative",
+    "studio-production": "Studio Production",
+    "studio-operations": "Studio Operations",
+}
 CATEGORY = "Work and knowledge"
 
 
@@ -31,8 +38,21 @@ def _reject_symlink(path, label):
     require(not Path(path).is_symlink(), f"symlink not allowed: {label}")
 
 
-def _parse_source(skill_dir):
+def _source_revision(repo_root):
+    version_file = Path(repo_root) / "VERSION"
+    version = version_file.read_text(encoding="utf-8").strip() if version_file.is_file() else "unknown"
+    revision = subprocess.run(["git", "-C", str(repo_root), "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
+    if revision.returncode != 0 or not re.fullmatch(r"[0-9a-f]{40}", revision.stdout.strip()):
+        return version, "archive"
+    status = subprocess.run(["git", "-C", str(repo_root), "status", "--porcelain"], capture_output=True, text=True, check=False)
+    if status.returncode != 0 or status.stdout.strip():
+        return version, "working-tree-dirty"
+    return version, revision.stdout.strip()
+
+
+def _parse_source(skill_dir, studio_root, version, commit):
     name = skill_dir.name
+    title = SKILL_TITLES[name]
     skill_file = skill_dir / "SKILL.md"
     _reject_symlink(skill_dir, name)
     require(skill_file.is_file() and not skill_file.is_symlink(), f"missing regular SKILL.md: {name}")
@@ -50,16 +70,22 @@ def _parse_source(skill_dir):
     description = metadata.get("description", "")
     require(description, f"skill description missing: {name}")
     body = match.group(2).lstrip()
+    lines = body.splitlines()
+    if lines and re.fullmatch(r"#\s+" + re.escape(name), lines[0].strip(), re.IGNORECASE):
+        body = "\n".join(lines[1:]).lstrip()
     require(body, f"skill body is empty: {name}")
     modules = skill_dir / "modules"
     require(modules.is_dir() and not modules.is_symlink(), f"modules directory missing: {name}")
     payload = {
         "SKILL.md": (
-            f"<!-- Installed by YouTube Studio Core; source skill: {name} -->\n"
-            f"Studio root: {{studio_root}}\n\n{body}"
+            f"# {title}\n"
+            f"Studio root: {studio_root}\n"
+            f"Studio version: {version}\n"
+            f"Studio commit: {commit}\n\n{body}"
         ),
         "skill.yaml": (
             f"name: {json.dumps(name, ensure_ascii=False)}\n"
+            f"title: {json.dumps(title, ensure_ascii=False)}\n"
             f"description: {json.dumps(description, ensure_ascii=False)}\n"
             f"category: {json.dumps(CATEGORY, ensure_ascii=False)}\n"
             "include_in_prompt: true\n"
@@ -71,25 +97,26 @@ def _parse_source(skill_dir):
         if item.is_dir():
             continue
         require(item.is_file() and item.suffix.lower() == ".md", f"unsupported module file: {item}")
-        payload[item.relative_to(skill_dir).as_posix()] = item.read_text(encoding="utf-8")
+        try:
+            content = item.read_text(encoding="utf-8")
+        except UnicodeDecodeError as exc:
+            raise ValueError(f"non-UTF-8 file in installed skill: {item}") from exc
+        payload[item.relative_to(skill_dir).as_posix()] = content
         module_count += 1
     require(module_count > 0, f"no Markdown modules found: {name}")
     return payload
-
 
 def _payload_for_repo(repo_root):
     repo_root = Path(repo_root).resolve()
     source_root = repo_root / "skills"
     require(source_root.is_dir() and not source_root.is_symlink(), "repository skills directory missing")
+    version, commit = _source_revision(repo_root)
     payloads = {}
     for name in SKILL_NAMES:
         source = source_root / name
         require(_within(source, source_root), "skill source escaped repository")
-        payload = _parse_source(source)
-        payload["SKILL.md"] = payload["SKILL.md"].replace("{studio_root}", str(repo_root))
-        payloads[name] = payload
+        payloads[name] = _parse_source(source, repo_root, version, commit)
     return payloads
-
 
 def _digest_payload(payload):
     digest = hashlib.sha256()
@@ -153,9 +180,12 @@ def install(repo_root, workspace, replace=False, dry_run=False):
             current = _digest_directory(target)
             if current == expected:
                 action = "unchanged"
-            else:
-                require(replace, f"skill already exists with different content: {name}; use --replace to back up and replace")
+            elif replace:
                 action = "replace"
+            elif dry_run:
+                action = "replace_requires_approval"
+            else:
+                raise ValueError(f"skill already exists with different content: {name}; use --replace to back up and replace")
         else:
             current = None
             action = "install"
@@ -164,7 +194,11 @@ def install(repo_root, workspace, replace=False, dry_run=False):
             "installed_sha256": expected, "previous_sha256": current,
         })
     summary = [
-        {"name": item["name"], "action": item["action"], "sha256": item["installed_sha256"]}
+        {
+            "name": item["name"], "action": item["action"],
+            "sha256": item["installed_sha256"],
+            "requires_owner_approval": item["action"] in ("replace", "replace_requires_approval"),
+        }
         for item in plans
     ]
     if dry_run:

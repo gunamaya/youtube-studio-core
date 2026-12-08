@@ -1,8 +1,8 @@
-# YouTube Studio Core v1.1.0-rc.2 — Muse starter kit
+# YouTube Studio Core v1.1.0-rc.3 — Muse starter kit
 A clean-room, channel-agnostic operating system for a new Muse account. Start with **SETUP_PROMPT.md**. No old account identifiers, credentials, channel IP, or third-party skill copies are required. Owner chooses channel and budget. Default: zero paid spending, no external writes, no cron.
 
 ## Development status
-Release candidate 2, not a stable release. See docs/RC2_RELEASE_NOTES.md for corrective changes. See CHANGELOG.md and ROADMAP.md. Fresh installs use manifest schema 2; v1.0 episodes require an explicit migration plan. The first M7 RC1 run verified a clean Muse environment, native skill registration, image generation, TTS and FFmpeg; RC2 acceptance and a channel pilot are still pending.
+Release candidate 3, not a stable release. See docs/RC3_RELEASE_NOTES.md and docs/MUSE_ACCEPTANCE_RC3.md. The RC2 Muse acceptance run found two release blockers: stale SHA-256 entries and a non-Git archive-builder regression. RC3 addresses both and clarifies safe skill replacement. Fresh installs use manifest schema 2; v1.0 episodes require an explicit migration plan. A production pilot remains deferred.
 
 ## Quick start
 1. Upload this ZIP to the new Muse account. Paste SETUP_PROMPT.md into its chat.
@@ -44,5 +44,5 @@ Read `workflows/MILESTONE5.md` for selecting an original Anime Storytelling, Sci
 ## M6 release candidate
 Start with `docs/MUSE_ACCEPTANCE.md` and `workflows/MILESTONE6.md`. Verify the trusted ZIP SHA-256 before extracting into a new workspace. The RC adds safe reproducible packaging, a cross-module FFmpeg acceptance check, local recovery records, selected-file migration inventory, dependency registry and opt-in CI. Local checks do not authenticate owner consent; no live write adapter. Do not install over a production workspace or deploy a development branch.
 
-## v1.1.0-rc.2 corrective release
-Read `docs/RC2_RELEASE_NOTES.md`. RC2 fixes the missing release-scope checksum, makes release verification aware of Git tracked files while keeping ZIP verification strict, adds a backup-capable Muse native skill installer, and hardens the media probe CLI. The nine new RC2 tests bring the expected full suite to 68 when Git and ffprobe are present. Re-run the full suite and M7 acceptance in Muse; do not infer stable readiness from the RC1 report.
+## v1.1.0-rc.3 corrective release
+Read `docs/RC3_RELEASE_NOTES.md` and `docs/MUSE_ACCEPTANCE_RC3.md`. RC3 corrects the stale RC2 checksums, allows only explicitly ignored workspace artefacts during source-tree builds while keeping extracted ZIP verification strict, and improves Muse skill metadata and replacement previews. The three new RC3 regression tests bring the expected full suite to 71 when Git and ffprobe are present. Re-run the complete M7 acceptance in Muse; do not promote to stable based on local tests alone.

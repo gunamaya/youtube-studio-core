@@ -21,7 +21,7 @@ class ReleaseCheckoutTests(unittest.TestCase):
         (self.root / "tools").mkdir(parents=True)
         (self.root / "docs").mkdir()
         files = {
-            "VERSION": "1.1.0-rc.2\n",
+            "VERSION": "1.1.0-rc.3\n",
             "setup.sh": "#!/bin/sh\n",
             "AGENT.md": "# agent\n",
             "tools/studio.py": "# fixture\n",
@@ -107,6 +107,8 @@ class MuseSkillInstallerTests(unittest.TestCase):
         self.root = Path(self.temp.name) / "repo"
         self.workspace = Path(self.temp.name) / "workspace"
         self.workspace.mkdir()
+        self.root.mkdir()
+        (self.root / "VERSION").write_text("1.1.0-rc.3\n", encoding="utf-8")
         for name in muse_skill_installer.SKILL_NAMES:
             folder = self.root / "skills" / name
             (folder / "modules").mkdir(parents=True)
@@ -127,8 +129,12 @@ class MuseSkillInstallerTests(unittest.TestCase):
         for skill in muse_skill_installer.SKILL_NAMES:
             target = self.workspace / "custom-skills" / skill
             self.assertTrue((target / "skill.yaml").is_file())
+            self.assertIn('title: "Studio Growth"', (target / "skill.yaml").read_text())
             self.assertIn('category: "Work and knowledge"', (target / "skill.yaml").read_text())
+            self.assertTrue((target / "SKILL.md").read_text().startswith("# Studio Growth\n"))
             self.assertIn("Studio root:", (target / "SKILL.md").read_text())
+            self.assertIn("Studio version: 1.1.0-rc.3", (target / "SKILL.md").read_text())
+            self.assertIn("Studio commit: archive", (target / "SKILL.md").read_text())
             self.assertTrue((target / "modules" / "module.md").is_file())
         again = muse_skill_installer.install(self.root, self.workspace)
         self.assertTrue(again["idempotent"])
@@ -178,6 +184,18 @@ class MuseSkillInstallerTests(unittest.TestCase):
         self.assertTrue(result["dry_run"])
         self.assertFalse(result["writes_performed"])
         self.assertFalse((self.workspace / "custom-skills").exists())
+
+    def test_dry_run_previews_replacement_without_writing(self):
+        muse_skill_installer.install(self.root, self.workspace)
+        target = self.workspace / "custom-skills" / muse_skill_installer.SKILL_NAMES[0]
+        skill_file = target / "SKILL.md"
+        skill_file.write_text(skill_file.read_text(encoding="utf-8") + "\nLocal note\n", encoding="utf-8")
+        changed = skill_file.read_bytes()
+        result = muse_skill_installer.install(self.root, self.workspace, dry_run=True)
+        self.assertEqual(result["skills"][0]["action"], "replace_requires_approval")
+        self.assertTrue(result["skills"][0]["requires_owner_approval"])
+        self.assertFalse(result["writes_performed"])
+        self.assertEqual(skill_file.read_bytes(), changed)
 
 
 if __name__ == "__main__":
