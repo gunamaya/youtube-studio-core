@@ -1,0 +1,13 @@
+# v1.1 development roadmap
+
+Status: first milestone only; do not deploy as a final release.
+
+1. Implemented locally: manifest versioning, migration planner, evidence-bound QA, schedule preflight, regression tests.
+2. Pending: action-bound authorization backed by verified owner consent, durable audit/reconciliation records, stronger media semantic validation.
+3. Pending: modular YouTube gateway (read-only first, explicit authorization for any write), configurable quota rules and mocked transport tests; live OAuth and channel identity checks in Muse.
+4. Pending: expanded asset/voice provenance, indexed canon retrieval and migration from legacy assets.
+5. Pending: production packs, renderer enhancements and optional HyperFrames/audio alignment adapters, measured actual render tests.
+6. Pending: job checkpoints, failure alerts and retry policies, migration inventory/rollback across full deployments, dependency licensing review.
+7. Pending: fresh Muse installation and isolated integration tests by owner-authorized agents, human-approved pilot, release review.
+
+Do not import raw agent dumps, credentials, account IDs, channel IP or old approvals into the shared repository. Use a feature branch and PR; no force push. Keep stable release separate from development. Each implementation needs tests and explicit status: tested locally, tested live, untested, or deferred.

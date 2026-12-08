@@ -1,0 +1,2 @@
+# Script and story
+Use selected packaging promise and owner-approved brief. Write hook, setup, progressive beats, reveal/payoff, clean ending. For fiction maintain timeline, character state and source anchors; for science verify numerical claims and uncertainty before script lock. Create scene table: ID, narration, purpose, visual, reference, duration estimate, transition and risk. Read aloud and revise; lock script only with owner evidence. No arbitrary word/scene quotas.

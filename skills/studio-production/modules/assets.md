@@ -1,0 +1,2 @@
+# Assets
+Use approved styleframes and identity packet. Generate in small batches; record original prompt, negative prompt, provider/model/seed when exposed, reference IDs, rights, hash, revision and owner approval. Unknown provenance explicitly UNKNOWN. Fix defective reference at source after approval. Inspect each asset at intended crop; reject anatomy, continuity, blank faces, illegible maps or overlays. Do not send private source to provider without authorization. Preserve approved assets; register via studio.py asset.

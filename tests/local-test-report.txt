@@ -1,0 +1,17 @@
+test_action_specific_and_stale_approval (test_lifecycle.LifecycleTest.test_action_specific_and_stale_approval) ... ok
+test_two_scene_mp4 (test_render.RenderTest.test_two_scene_mp4) ... ok
+test_assets_hash (test_studio.CoreTests.test_assets_hash) ... ok
+test_config (test_studio.CoreTests.test_config) ... ok
+test_continuity (test_studio.CoreTests.test_continuity) ... ok
+test_paths (test_studio.CoreTests.test_paths) ... ok
+test_qa (test_studio.CoreTests.test_qa) ... ok
+test_release_identity (test_studio.CoreTests.test_release_identity) ... ok
+test_stale (test_studio.CoreTests.test_stale) ... ok
+test_migration_is_readonly_until_apply_and_drops_old_approval (test_v11.UpgradeTests.test_migration_is_readonly_until_apply_and_drops_old_approval) ... ok
+test_qa_artifact_and_master_binding (test_v11.UpgradeTests.test_qa_artifact_and_master_binding) ... ok
+test_stage_sequence (test_v11.UpgradeTests.test_stage_sequence) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 21.688s
+
+OK

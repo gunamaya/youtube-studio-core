@@ -1,0 +1,2 @@
+# General explainer
+Owner chooses aspect ratio and duration. Build a clear promise, question, causal beats, visual payoff and CTA only when appropriate. Choose documentary, editorial illustration, screen capture, or hybrid based on brief, not renderer. Lock references and audio; use stills/FFmpeg or optional HyperFrames when motion adds meaning. Pilot first. Verify sources and rights. Avoid generic slides and decorative UI as default.

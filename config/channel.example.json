@@ -1,0 +1,22 @@
+{
+  "channel_id": null,
+  "name": null,
+  "handle": null,
+  "niche": null,
+  "audience": null,
+  "promise": null,
+  "language": "en",
+  "timezone": "Asia/Jakarta",
+  "profile": "general-explainer",
+  "owner_identity": null,
+  "budget_usd": 0,
+  "external_writes": false,
+  "automation_enabled": false,
+  "schedule": null,
+  "render": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "creative_threshold": 85
+}
