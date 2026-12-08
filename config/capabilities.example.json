@@ -1,0 +1,87 @@
+{
+  "python": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  },
+  "ffmpeg": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  },
+  "ffprobe": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  },
+  "hyperframes": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  },
+  "gsap": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  },
+  "remotion": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  },
+  "image_generation": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  },
+  "tts": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  },
+  "alignment": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  },
+  "subagents": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  },
+  "vision_review": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  },
+  "youtube_data": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  },
+  "youtube_analytics": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  },
+  "spaces": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  },
+  "cron": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  },
+  "secure_vault": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  },
+  "remote_render": {
+    "status": "UNKNOWN",
+    "version": null,
+    "evidence": null
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "completed",
+    "history"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "completed": {
+      "type": "object"
+    },
+    "history": {
+      "type": "array"
+    },
+    "schema_version": {
+      "const": 2
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Research and opportunity selection
+Collect 5–10 comparable channels or videos using authorized browser/API. Record date, URL, format, title, age, views when observable; separate public from private analytics. Compare promise, hook, audience need, visual format and differentiation; no copying. Rank opportunities by audience fit, novelty, evidence, production feasibility and risk (1–5 each, explain scores). Use templates/opportunity.md. Missing evidence stays unknown. Recommend one pilot, not a guarantee.

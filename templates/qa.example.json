@@ -1,0 +1,86 @@
+{
+  "producer": null,
+  "reviewer": null,
+  "technical": {
+    "accuracy": {
+      "pass": null,
+      "evidence": null,
+      "artifacts": []
+    },
+    "sync": {
+      "pass": null,
+      "evidence": null,
+      "artifacts": []
+    },
+    "captions": {
+      "pass": null,
+      "evidence": null,
+      "artifacts": []
+    },
+    "safe_zones": {
+      "pass": null,
+      "evidence": null,
+      "artifacts": []
+    },
+    "overlap": {
+      "pass": null,
+      "evidence": null,
+      "artifacts": []
+    },
+    "render_integrity": {
+      "pass": null,
+      "evidence": null,
+      "artifacts": []
+    },
+    "audio": {
+      "pass": null,
+      "evidence": null,
+      "artifacts": []
+    },
+    "rights": {
+      "pass": null,
+      "evidence": null,
+      "artifacts": []
+    }
+  },
+  "creative": {
+    "art_direction": {
+      "score": null,
+      "evidence": null,
+      "artifacts": []
+    },
+    "storytelling": {
+      "score": null,
+      "evidence": null,
+      "artifacts": []
+    },
+    "illustration": {
+      "score": null,
+      "evidence": null,
+      "artifacts": []
+    },
+    "motion": {
+      "score": null,
+      "evidence": null,
+      "artifacts": []
+    },
+    "presentation": {
+      "score": null,
+      "evidence": null,
+      "artifacts": []
+    },
+    "hook_pacing": {
+      "score": null,
+      "evidence": null,
+      "artifacts": []
+    },
+    "composition": {
+      "score": null,
+      "evidence": null,
+      "artifacts": []
+    }
+  },
+  "review_notes": null,
+  "master_sha256": null,
+  "review_run_reference": null
+}

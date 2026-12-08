@@ -1,0 +1,14 @@
+# Science explainer creative brief template
+- Audience / promise / language:
+- Three packaging hypotheses (title, thumbnail, truthful promise):
+- Chosen hypothesis and evidence:
+- Hook / stakes or question / mechanism / payoff:
+- Narrative and visual references (source, rights, useful qualities, not copied style):
+- Source/canon records and unresolved uncertainties:
+- Three direction options when establishing a new identity:
+- Selected direction and owner decision reference:
+- Beat plan: claim, unit_and_uncertainty, visual_mechanism, label_timing; actual timings after audio lock.
+- Pilot scope: 8–12 s containing one explanation and visible payoff (adapt with justification).
+- Renderer and verified capability / budget:
+- Reviewer, human listening and final creative review plan:
+- Acceptance and revision limit:

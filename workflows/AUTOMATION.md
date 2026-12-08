@@ -1,0 +1,2 @@
+# Scheduling
+Manual operation first. Owner-approved read-only release readiness, analytics snapshot, weekly research digest are candidates. No active cron in this package. Use runtime-native cron after checking actual API and timezone. Each run records run ID, task ID, result, retry count, error, evidence and next action. Acquire per-job lock; bounded retries for transient reads, no retries for auth or uncertain writes. Alert owner and preserve last good state. Stop on budget or identity mismatch. Dashboard is view only. No system cron edits.

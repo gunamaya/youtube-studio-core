@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "id",
+    "path",
+    "sha256",
+    "prompt",
+    "provider",
+    "model",
+    "rights",
+    "references",
+    "created_at"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "prompt": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "model": {
+      "type": "string"
+    },
+    "rights": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string"
+    },
+    "negative_prompt": {
+      "type": "string"
+    },
+    "seed": {
+      "type": "string"
+    },
+    "revision": {
+      "type": "string"
+    },
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

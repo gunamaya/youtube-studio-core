@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+config/channel.json
+config/capabilities.json
+episodes/
+state/
+logs/
+*.mp4
+*.wav
+node_modules/

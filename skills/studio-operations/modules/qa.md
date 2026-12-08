@@ -1,0 +1,4 @@
+# Independent QA
+Technical checks are pass/fail: source accuracy/canon, A/V sync, captions, safe zones, overlap, file integrity, audio, rights and provenance. Creative review separate: art direction 20, visual storytelling 20, illustration 15, motion 15, character/personality or presentation 10, hook/pacing 10, composition/typography 10. Reviewer must not be producer, cite timestamps and visible evidence, compare reference principles, identify fixes. If no independent reviewer, ask owner, no false pass. Target default 85/100, owner may set higher. Owner may reject any score; no score inflation. See templates/qa.example.json.
+
+Schema 2 requires `master_sha256`, `review_run_reference` and a nonempty `artifacts` list for each gate and creative criterion, with episode-relative `path` and `sha256`. Reference actual review artifacts, not the QA JSON itself. Hash verification does not prove the evidence is relevant or the reviewer independent; the owner must verify both.

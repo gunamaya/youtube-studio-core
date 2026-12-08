@@ -1,0 +1,13 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "scenes": [
+    {
+      "image": "assets/scene01.png",
+      "audio": "audio/scene01.wav",
+      "motion": "zoom",
+      "gap": 0.2
+    }
+  ]
+}

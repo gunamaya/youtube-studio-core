@@ -1,0 +1,5 @@
+# RC1 local test report (M6)
+
+59 tests passed (48 previous + 11 new), 0 failures/errors/skips. Python 3.13.5, FFmpeg 7.1.5-0+deb13u1, Linux. See `tests/milestone6-test-report.txt` for actual output. M6 tests include strict approval/checkpoint/rollback CLI regression, archive reproducibility, traversal/live-config/symlink/unlisted/hash refusal, selected-file migration inventory, local retry limits/no blind external retry, and an actual rendered MP4 joined with strict lifecycle + selected provenance + pack plan/review + full media diagnostics. Tests use synthetic source/media/approval records; they do not establish human consent, visual quality, rights or real fact accuracy.
+
+No live Muse account, HyperFrames render, provider TTS/transcription, YouTube OAuth or write, GitHub Actions runner, real creative pilot, full deployment rollback, cron or notification transport was validated. Gateway remains read-only; owner authentication, write adapter and other optional capabilities are deferred/disabled. RC checker is explicit and opt-in, not a replacement for manual release review or owner consent. M7 is required before stable promotion.

@@ -1,0 +1,23 @@
+{
+  "profile": "anime-longform",
+  "label": "Anime storytelling",
+  "aspect": "16:9",
+  "pilot": "30–60 s including hook, reaction and reveal",
+  "fields": [
+    "canon_anchor",
+    "character_state",
+    "emotional_turn",
+    "shot_intent"
+  ],
+  "criteria": {
+    "art_direction": "Consistent approved character and environment references; intentional lighting and palette.",
+    "storytelling": "Every beat advances tension, stakes, choice or consequence.",
+    "illustration": "Identity, anatomy, expressions, costumes and injury state match canon.",
+    "motion": "Motion supports attention; vary framing and use stillness intentionally.",
+    "presentation": "Narrator performance and character emotion match the scene.",
+    "hook_pacing": "Open on a question or conflict; cut exposition and repeated images.",
+    "composition": "Readable thumbnail and shot hierarchy, varied shot size and no clipping."
+  },
+  "id": "anime-storytelling",
+  "schema_version": 1
+}

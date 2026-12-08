@@ -1,0 +1,4 @@
+# Render
+Use approved renderer and version. FFmpeg reference adapter: tools/render_stills.py, scene-level still/VO, simple Ken Burns or static motion, hard cuts, concatenation, no burned captions/music in sample adapter (add as separately reviewed production layers). See workflows/RENDERERS.md. HyperFrames+GSAP: optional, local smoke test first, separate data labels and art, deterministic timeline, actual audio timing, direct MP4. Remotion fallback only if justified and licensed. Check disk, no unbounded retries, save logs, verify actual output with ffprobe. Do not judge creative quality from successful encoding.
+
+M4 optional renderer and diagnostic commands: see `workflows/MILESTONE4.md`. Preserve legacy render path, use a new output filename, and compare actual output in a shadow pilot. No automatic lifecycle advance; imported timing must retain source classification. HyperFrames requires a separately verified, isolated and pinned local runtime.

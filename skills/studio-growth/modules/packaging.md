@@ -1,0 +1,2 @@
+# Packaging
+Before script: create 3 paired title/thumbnail hypotheses. Thumbnail adds information not repeated by title; one clear focal point, readable at mobile size, emotion/contrast where useful, no misleading claim. For Shorts test opening frame/hook as well. Document variable, predicted direction (hypothesis only), success metric and sample/window. After publish change one meaningful variable if feasible, preserve history and approval. Do not claim statistically reliable results from tiny samples.

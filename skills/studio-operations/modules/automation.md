@@ -1,0 +1,2 @@
+# Automation
+No default crons. Propose only after a repeatable manual flow succeeds. Read-only analytics or readiness reminders first. Record job ID, timezone, source of truth, idempotency key, timeout, retry/backoff (bounded), failure alert, last success, owner approval, cost cap and disable procedure. No publishing or irreversible jobs. Use one canonical schedule, no fake staff videos. Dashboard reads real status JSON; no independent state.

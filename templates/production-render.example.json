@@ -1,0 +1,9 @@
+{
+  "width": 1920,
+  "height": 1080,
+  "fps": 24,
+  "scenes": [
+    {"id": "scene-001", "image": "assets/scene-001.png", "audio": "audio/scene-001.wav", "motion": "zoom_in", "gap": 0.2, "caption": "Replace with reviewed scene narration."},
+    {"id": "scene-002", "image": "assets/scene-002.png", "audio": "audio/scene-002.wav", "motion": "pan_right", "gap": 0, "caption": "Replace with reviewed scene narration."}
+  ]
+}
