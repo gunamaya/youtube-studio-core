@@ -1,8 +1,8 @@
-# YouTube Studio Core v1.1.0-rc.3 — Muse starter kit
+# YouTube Studio Core v1.1.0-rc.4 — Muse starter kit
 A clean-room, channel-agnostic operating system for a new Muse account. Start with **SETUP_PROMPT.md**. No old account identifiers, credentials, channel IP, or third-party skill copies are required. Owner chooses channel and budget. Default: zero paid spending, no external writes, no cron.
 
 ## Development status
-Release candidate 3, not a stable release. See docs/RC3_RELEASE_NOTES.md and docs/MUSE_ACCEPTANCE_RC3.md. The RC2 Muse acceptance run found two release blockers: stale SHA-256 entries and a non-Git archive-builder regression. RC3 addresses both and clarifies safe skill replacement. Fresh installs use manifest schema 2; v1.0 episodes require an explicit migration plan. A production pilot remains deferred.
+Release candidate 4, not a stable release. RC3 did not pass acceptance. Read the RC4 section below. See docs/RC3_RELEASE_NOTES.md and docs/MUSE_ACCEPTANCE_RC3.md. The RC2 Muse acceptance run found two release blockers: stale SHA-256 entries and a non-Git archive-builder regression. RC3 addresses both and clarifies safe skill replacement. Fresh installs use manifest schema 2; v1.0 episodes require an explicit migration plan. A production pilot remains deferred.
 
 ## Quick start
 1. Upload this ZIP to the new Muse account. Paste SETUP_PROMPT.md into its chat.
@@ -46,3 +46,6 @@ Start with `docs/MUSE_ACCEPTANCE.md` and `workflows/MILESTONE6.md`. Verify the t
 
 ## v1.1.0-rc.3 corrective release
 Read `docs/RC3_RELEASE_NOTES.md` and `docs/MUSE_ACCEPTANCE_RC3.md`. RC3 corrects the stale RC2 checksums, allows only explicitly ignored workspace artefacts during source-tree builds while keeping extracted ZIP verification strict, and improves Muse skill metadata and replacement previews. The four new RC3 regression tests bring the expected full suite to 72 when Git and ffprobe are present. Re-run the complete M7 acceptance in Muse; do not promote to stable based on local tests alone.
+
+## v1.1.0-rc.4 corrective release
+RC4 removes the stray closing brace in `tools/release_tools.py` and fixes per-skill title/header test expectations. No production features are added. The expected suite is still 72 tests. Before sending a pin to Muse, require compilation, all 72 tests, manifest verification, archive build/install and clean setup on that exact commit. Existing RC1 native skill registrations require explicit owner approval for replacement. The standard public-repository CI runner is free; private CI stays opt-in. See `docs/MUSE_ACCEPTANCE_RC4.md`.

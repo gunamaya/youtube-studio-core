@@ -1,14 +1,16 @@
 name: Studio Core regression
 on:
   workflow_dispatch:
+  push:
+    branches: ['release/v*']
   pull_request:
     branches: [main]
 permissions:
   contents: read
 jobs:
   regression:
-    # Private repository: only start a runner after owner explicitly enables CI.
-    if: github.event_name == 'workflow_dispatch' || vars.ENABLE_STUDIO_CI == 'true'
+    # Public standard hosted runners are free; private CI remains opt-in.
+    if: github.event.repository.private == false || github.event_name == 'workflow_dispatch' || vars.ENABLE_STUDIO_CI == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -24,9 +26,16 @@ jobs:
           command -v ffmpeg && command -v ffprobe || { sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg; }
       - name: Verify and regression test
         run: |
+          set -o pipefail
+          git rev-parse HEAD
+          git diff --exit-code
+          sha256sum -c checksums.sha256
+          python3 -m compileall -q tools tests
+          python3 tools/release_tools.py verify .
           python3 tools/studio.py verify
           python3 -m unittest discover -s tests -v 2>&1 | tee /tmp/studio-ci.log
-          if grep -Eq 'skipped=|skipped ' /tmp/studio-ci.log; then exit 1; fi
+          grep -Eq '^Ran 72 tests in ' /tmp/studio-ci.log
+          grep -qx 'OK' /tmp/studio-ci.log
       - name: Release reproducibility
         run: |
           python3 tools/release_tools.py build /tmp/core-a.zip
@@ -34,4 +43,8 @@ jobs:
           cmp /tmp/core-a.zip /tmp/core-b.zip
           python3 tools/release_tools.py install /tmp/core-a.zip /tmp/studio-clean --sha256 "$(sha256sum /tmp/core-a.zip | cut -d ' ' -f1)"
           cd /tmp/studio-clean
-          bash setup.sh
+          set -o pipefail
+          python3 tools/release_tools.py verify .
+          bash setup.sh 2>&1 | tee /tmp/studio-setup.log
+          grep -Eq '^Ran 72 tests in ' /tmp/studio-setup.log
+          grep -qx 'OK' /tmp/studio-setup.log

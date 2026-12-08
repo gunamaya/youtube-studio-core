@@ -145,7 +145,6 @@ def verify_build_source(root):
         "files": len(listed),
         "workspace_artifacts_excluded": True,
     }
-}
 
 
 def tracked_files(root):

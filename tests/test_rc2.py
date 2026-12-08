@@ -129,9 +129,15 @@ class MuseSkillInstallerTests(unittest.TestCase):
         for skill in muse_skill_installer.SKILL_NAMES:
             target = self.workspace / "custom-skills" / skill
             self.assertTrue((target / "skill.yaml").is_file())
-            self.assertIn('title: "Studio Growth"', (target / "skill.yaml").read_text())
+            expected_title = {
+                "studio-growth": "Studio Growth",
+                "studio-creative": "Studio Creative",
+                "studio-production": "Studio Production",
+                "studio-operations": "Studio Operations",
+            }[skill]
+            self.assertIn(f'title: "{expected_title}"', (target / "skill.yaml").read_text())
             self.assertIn('category: "Work and knowledge"', (target / "skill.yaml").read_text())
-            self.assertTrue((target / "SKILL.md").read_text().startswith("# Studio Growth\n"))
+            self.assertTrue((target / "SKILL.md").read_text().startswith(f"# {expected_title}\n"))
             self.assertIn("Studio root:", (target / "SKILL.md").read_text())
             self.assertIn("Studio version: 1.1.0-rc.3", (target / "SKILL.md").read_text())
             self.assertIn("Studio commit: archive", (target / "SKILL.md").read_text())
