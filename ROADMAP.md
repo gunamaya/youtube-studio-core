@@ -1,6 +1,6 @@
 # v1.1 development roadmap
 
-Status: first milestone only; do not deploy as a final release.
+Status: RC1 locally validated; M7 live Muse validation pending. Do not deploy as a final release.
 
 1. Implemented locally: manifest versioning, migration planner, evidence-bound QA, schedule preflight, regression tests.
 2. Pending: action-bound authorization backed by verified owner consent, durable audit/reconciliation records, stronger media semantic validation.
@@ -17,3 +17,5 @@ Milestone 3: strict local lifecycle integration and manifest-only checkpoint/rol
 Milestone 4: opt-in FFmpeg split-pass render, cache recovery, music and soft captions, media diagnostics, provider timestamp import, guarded HyperFrames wrapper implemented locally. Actual HyperFrames render, provider alignment accuracy, crossfade/burn-in, long-form benchmark and integration with strict lifecycle remain pending. M5 production packs and M6 release hardening next.
 
 Milestone 5: original production packs, planning templates, per-profile QA guidance and structural/hash-bound plan/review checks implemented locally. No new engine or mandatory pack gate. M6 release hardening, integration and actual pilot review remain pending.
+
+Milestone 6: local release tooling, strict CLI fix, FFmpeg cross-module RC check, retry ledger, migration inventory, dependency review register and opt-in CI. M7: fresh Muse acceptance and shadow validation, owner verdict and stable promotion. Optional write adapter and trusted owner authentication are deferred/disabled; no automatic public release. HyperFrames live render, provider alignment, full deployment rollback and real creative pilot remain unverified.

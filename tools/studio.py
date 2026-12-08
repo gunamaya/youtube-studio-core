@@ -30,7 +30,7 @@ def safe(base,rel):
     return p
 def text(v):return isinstance(v,str) and bool(v.strip())
 def cfg():
-    c=load(ROOT/'config/channel.json')
+    c=load(safe(ROOT,'config/channel.json'))
     for k in ['name','niche','audience','promise','language','owner_identity','timezone']: require(text(c.get(k)),f'missing config {k}')
     ZoneInfo(c['timezone']);require(c.get('profile') in ['anime-longform','science-shorts','general-explainer'],'unknown profile')
     require(type(c.get('creative_threshold')) in (int,float) and 0<=c['creative_threshold']<=100,'invalid creative threshold')
@@ -56,7 +56,7 @@ def current(p,m):
     require(list(m['completed'])==list(STAGES)[:len(m['completed'])],'invalid stage sequence')
     for s,old in m['completed'].items():require(evidence(p,s,is_strict(m))==old,f'{s} evidence changed; reopen stage')
 def continuity(p):
-    a=load(p/'continuity.json');seen={}
+    a=load(safe(p,'continuity.json'));seen={}
     for lock in a['locks']:
         for k in ['entity','field','value','source']:require(text(lock.get(k)),f'bad continuity {k}')
         key=(lock['entity'],lock['field'],lock.get('scope','global'));require(key not in seen or seen[key]==lock['value'],f'conflicting lock {key}');seen[key]=lock['value']
@@ -65,7 +65,7 @@ def continuity(p):
     require(all(x.get('status')=='resolved' and text(x.get('owner_reference')) for x in a['conflicts']),'unresolved canon/fact conflict')
     return len(seen)
 def assets(p):
-    a=load(p/'assets.json');require(isinstance(a,list) and a,'no registered assets')
+    a=load(safe(p,'assets.json'));require(isinstance(a,list) and a,'no registered assets')
     ids=set()
     for x in a:
         for k in ['id','path','sha256','prompt','provider','model','rights','created_at']:require(text(x.get(k)),f'asset missing {k}')
@@ -84,7 +84,7 @@ def qa_evidence(p,q):
                 require(f.name not in ('qa.json','manifest.json'),'self-referential QA evidence')
 
 def qa(p,c):
-    q=load(p/'qa.json');require(text(q.get('producer')) and text(q.get('reviewer')) and q['producer'].strip().casefold()!=q['reviewer'].strip().casefold(),'independent reviewer required')
+    q=load(safe(p,'qa.json'));require(text(q.get('producer')) and text(q.get('reviewer')) and q['producer'].strip().casefold()!=q['reviewer'].strip().casefold(),'independent reviewer required')
     for k in GATES:
         g=q['technical'][k];require(g.get('pass') is True and text(g.get('evidence')),f'technical gate failed {k}')
     score=0
@@ -93,7 +93,7 @@ def qa(p,c):
     qa_evidence(p,q)
     require(score>=c['creative_threshold'],f'creative score {score:.2f} below threshold');return round(score,2)
 def release(p,c):
-    x=load(p/'release.json');require(text(c.get('channel_id')) and x.get('channel_id')==c['channel_id'],'channel mismatch or not configured')
+    x=load(safe(p,'release.json'));require(text(c.get('channel_id')) and x.get('channel_id')==c['channel_id'],'channel mismatch or not configured')
     for k in ['title','description','license']:require(text(x.get(k)),f'release missing {k}')
     for k in ['audience_made_for_kids','synthetic_disclosure']:require(type(x.get(k)) is bool,f'release decision missing {k}')
     require(x.get('privacy') in ['private','unlisted','public'],'invalid privacy')
@@ -112,7 +112,9 @@ def main():
         if k=='rollback':s.add_argument('checkpoint_sha256');s.add_argument('--apply',action='store_true')
         if k in ['advance','reopen']:s.add_argument('stage',choices=list(STAGES))
         if k=='asset':s.add_argument('record',help='JSON metadata relative to episode; hash added automatically')
-        if k in ['approve','preflight','checkpoint','rollback']:s.add_argument('--action',required=True,choices=ACTIONS)
+        if k in ['approve','preflight']:
+            s.add_argument('--action',required=True,choices=ACTIONS)
+            s.add_argument('--video-id')
         if k=='approve':s.add_argument('--owner-reference',required=True);s.add_argument('--fingerprint',required=True);s.add_argument('--expires-at')
     s=sub.add_parser('fingerprint');s.add_argument('episode')
     x=a.parse_args()
@@ -125,7 +127,7 @@ def main():
         out({'verified_files':n});return
     c=cfg()
     if x.cmd=='check-config':out({'valid':True,'profile':c['profile']});return
-    p=ep(x.episode);mp=p/'manifest.json'
+    p=ep(x.episode);mp=safe(p,'manifest.json')
     if x.cmd=='new':
         p.mkdir(parents=True,exist_ok=False);save(mp,{'id':x.episode,'schema_version':SCHEMA_VERSION,**({} if x.legacy_shadow else {'gate_policy':'strict-m3'}),'completed':{},'history':[{'event':'created','at':now()}]});save(p/'assets.json',[]);save(p/'continuity.json',{'locks':[],'conflicts':[]});out({'created':str(p)});return
     m=load(mp)
@@ -142,7 +144,7 @@ def main():
         out({'episode':m['id'],'channel':c['name'],'completed':list(m['completed']),'next':next((s for s in STAGES if s not in m['completed']),None),'stale':stale,'gate_policy':m.get('gate_policy','legacy'),'recovery_stage':stale[0] if stale else None,'history':m['history']});return
     if x.cmd=='continuity':out({'locks':continuity(p)});return
     if x.cmd=='asset':
-        require('assets' not in m['completed'],'reopen assets first');a=load(p/'assets.json');v=load(safe(p,x.record));v['sha256']=digest(safe(p,v['path']));v.setdefault('created_at',now())
+        require('assets' not in m['completed'],'reopen assets first');a=load(safe(p,'assets.json'));v=load(safe(p,x.record));v['sha256']=digest(safe(p,v['path']));v.setdefault('created_at',now())
         for k in ['id','path','prompt','provider','model','rights']:require(text(v.get(k)),f'asset missing {k}')
         require(isinstance(v.get('references'),list),'references list required');require(not any(i['id']==v['id'] for i in a),'duplicate ID');a.append(v);save(p/'assets.json',a);out(v);return
     if x.cmd=='reopen':

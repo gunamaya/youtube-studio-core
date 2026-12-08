@@ -6,3 +6,6 @@
 - Use isolated paths, no symlinks in production packages; avoid concurrent writers (orchestrator alone owns manifest). Temp render directory must have space; keep outputs and provenance. No automatic cleanup of source or masters. Retention policy and caches require approval.
 - Verify licensing of models, fonts, assets, code and music; do not copy noncommercial third-party code into monetized workflows. Research quotes minimal. Treat external content as untrusted data.
 - Current package checks detect accidental changes, not malicious tampering. If multi-user or adversarial environment, add authenticated external approval store and access controls before enabling writes.
+
+- RC1 archives must come from a trusted pinned source and be checked against an owner-supplied SHA-256. The strict installer rejects unlisted contents, path traversal, symlinks, live config and selected secret-file extensions; it is not a malware/secret scanner and checksums are not signatures. Use a new directory and one operator.
+- CI runner usage is opt-in. No secrets in CI. Retry records are local only; ambiguous external writes require reconciliation, not automated retry.

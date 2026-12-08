@@ -31,3 +31,8 @@
 - Add original, opt-in Anime Storytelling, Science Explainer and Documentary workflow, brief and rubric packs mapped to existing profiles.
 - Add structural beat/source/timing/label-hold/render-order checks and local hash-bound pilot/styleframe review records. No automatic lifecycle change or claim of visual quality.
 - Add ten offline regression tests; actual Muse creative pilot and human approval remain pending.
+
+## v1.1.0-rc.1 (M6)
+- Fix strict CLI video ID parsing and remove unrelated action flag from checkpoint/rollback. Add symlink checks to local state reads.
+- Add deterministic ZIP builder, strict extraction checks, new-workspace installer, cross-module stills RC check, local job recovery records, selected-file migration inventory.
+- Add dependency registry, Muse acceptance kit and opt-in CI. No live service integrations or automated production migration.

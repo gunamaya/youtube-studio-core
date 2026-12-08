@@ -16,3 +16,5 @@ Start each task by reading actual channel config, capability report and episode 
 For new strict-m3 episodes follow `workflows/MILESTONE3.md`. Never bypass the pinned gate policy, fabricate human listening or approval records, or treat local receipt validation as external authorization.
 
 For an owner-selected M5 pack, read `workflows/MILESTONE5.md` and the matching `packs/*/WORKFLOW.md` before creative planning. Pack checks are advisory, do not replace M3 gates, and never authenticate consent. Keep general-explainer valid without selecting documentary; do not silently change an existing profile.
+
+RC1: follow `docs/MUSE_ACCEPTANCE.md` and `workflows/MILESTONE6.md`. Keep the prior workspace/version pinned during shadow tests. For M4 stills pilot run `rc_check.py` before recommending release readiness; this local check is not consent or external authorization. Recovery records never authorize external writes.

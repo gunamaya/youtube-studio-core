@@ -1,0 +1,11 @@
+# M6 — release candidate hardening
+
+RC1 is an offline-testable candidate, not a stable release. New installation: obtain trusted ZIP/digest, extract only to new folder with safe extractor, verify, run setup and M7 acceptance. Never upgrade active production in place. Local checksum manifest is an integrity check, not signed authentication.
+
+- `python3 tools/release_tools.py build /absolute/new.zip` builds a deterministic archive from listed source files only; verify/inspect archive before execution. For an existing trusted checkout, `python3 tools/release_tools.py install archive.zip /new/workspace --sha256 HEX` validates a fresh extracted tree. No dependency installation or registration.
+- `python3 tools/rc_check.py EPISODE` joins M3 strict state, M5 pack evidence, M4 render report, selected provenance and actual media diagnostics. Only stills renderer path supported; optional adapters require separate validation. RC checker is a read-only acceptance check, not an automatic lifecycle gate or publishing credential. Manual release review remains required.
+- `python3 tools/job_recovery.py JOB render start INPUT_SHA256` records attempt; events `success`, `fatal`, `transient`, `interrupted`. Retry only after reported retry_at (30s, 60s; max three attempts). External write uncertainty goes to reconcile_required; no retry. This is an operator ledger, not a worker, cron, or notification transport. Report owner_attention states to owner using authorized channel.
+- `python3 tools/migration_inventory.py OLD_ROOT --episodes ID` and `--compare BASELINE.json` are read-only selected-file checks. Keep old workspace pinned; restore routing manually if a shadow fails. Do not use manifest checkpoint as deployment restore.
+- CI is opt-in due to private-repo compute costs. Owner may run workflow_dispatch or set ENABLE_STUDIO_CI=true for PR checks; no secrets or external service credentials used. Do not mark CI passed until actual workflow run completes.
+
+See docs/MUSE_ACCEPTANCE.md, docs/DEPENDENCIES.md, SECURITY.md and TEST_REPORT.md. Remaining external validation: live Muse, HyperFrames, actual TTS/transcription, live YouTube read. No write adapter or authenticated approval store. No live cron changes or deployment rollback tested.
