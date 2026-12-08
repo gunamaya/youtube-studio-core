@@ -1,0 +1,170 @@
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+import wave
+from pathlib import Path
+
+TOOLS = Path(__file__).resolve().parents[1] / "tools"
+sys.path.insert(0, str(TOOLS))
+import release_tools
+import muse_skill_installer
+
+
+class ReleaseCheckoutTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name) / "repo"
+        (self.root / "tools").mkdir(parents=True)
+        (self.root / "docs").mkdir()
+        files = {
+            "VERSION": "1.1.0-rc.2\n",
+            "setup.sh": "#!/bin/sh\n",
+            "AGENT.md": "# agent\n",
+            "tools/studio.py": "# fixture\n",
+            "tools/release_tools.py": "# fixture\n",
+            "docs/V1.1_RELEASE_SCOPE.md": "# scope\n",
+        }
+        for name, content in files.items():
+            (self.root / name).write_text(content, encoding="utf-8")
+        rows = []
+        for name in sorted(files):
+            rows.append(f"{release_tools.studio.digest(self.root / name)}  {name}\n")
+        (self.root / "checksums.sha256").write_text("".join(rows), encoding="utf-8")
+
+    @unittest.skipUnless(shutil.which("git"), "git required")
+    def test_git_checkout_ignores_metadata_and_untracked_reports(self):
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        subprocess.run(["git", "-C", str(self.root), "add", "-A"], check=True)
+        (self.root / "MUSE_ACCEPTANCE_REPORT.md").write_text("local report\n")
+        cache = self.root / "tools" / "__pycache__"
+        cache.mkdir()
+        (cache / "temp.pyc").write_bytes(b"generated")
+        result = release_tools.verify(self.root)
+        self.assertEqual(result["mode"], "git-checkout")
+        self.assertTrue(result["untracked_files_excluded"])
+        archive = Path(self.temp.name) / "rc2.zip"
+        release_tools.build(self.root, archive)
+        import zipfile
+        with zipfile.ZipFile(archive) as z:
+            self.assertNotIn("MUSE_ACCEPTANCE_REPORT.md", z.namelist())
+            self.assertNotIn("tools/__pycache__/temp.pyc", z.namelist())
+            self.assertIn("docs/V1.1_RELEASE_SCOPE.md", z.namelist())
+        (self.root / "extra.txt").write_text("unlisted\n")
+        subprocess.run(["git", "-C", str(self.root), "add", "extra.txt"], check=True)
+        with self.assertRaisesRegex(ValueError, "tracked files differ"):
+            release_tools.verify(self.root)
+
+    def test_clean_bundle_remains_strict(self):
+        (self.root / "MUSE_ACCEPTANCE_REPORT.md").write_text("local report\n")
+        with self.assertRaisesRegex(ValueError, "unexpected or missing"):
+            release_tools.verify_directory(self.root)
+
+
+class MediaProbeCliTests(unittest.TestCase):
+    SCRIPT = TOOLS / "media_probe.py"
+
+    def run_probe(self, *args):
+        return subprocess.run([sys.executable, str(self.SCRIPT), *args], capture_output=True, text=True)
+
+    def test_help_and_argument_errors(self):
+        help_result = self.run_probe("--help")
+        self.assertEqual(help_result.returncode, 0)
+        self.assertIn("usage:", help_result.stdout.lower())
+        missing = self.run_probe()
+        self.assertEqual(missing.returncode, 2)
+        self.assertIn("usage:", missing.stderr.lower())
+        extra = self.run_probe("one.wav", "two.wav")
+        self.assertEqual(extra.returncode, 2)
+        self.assertIn("usage:", extra.stderr.lower())
+
+    def test_missing_file_is_clean_error(self):
+        result = self.run_probe("/definitely/not/a/real/media-file.wav")
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("does not exist", result.stderr)
+        self.assertIn("media_probe.py: error:", result.stderr)
+
+    @unittest.skipUnless(shutil.which("ffprobe"), "ffprobe required")
+    def test_real_media_probe(self):
+        with tempfile.TemporaryDirectory() as temp:
+            audio = Path(temp) / "tone.wav"
+            with wave.open(str(audio), "wb") as out:
+                out.setparams((1, 2, 8000, 0, "NONE", "not compressed"))
+                out.writeframes(b"\0\0" * 800)
+            result = self.run_probe(str(audio))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            payload = json.loads(result.stdout)
+            self.assertTrue(any(stream.get("codec_type") == "audio" for stream in payload["streams"]))
+
+
+class MuseSkillInstallerTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name) / "repo"
+        self.workspace = Path(self.temp.name) / "workspace"
+        self.workspace.mkdir()
+        for name in muse_skill_installer.SKILL_NAMES:
+            folder = self.root / "skills" / name
+            (folder / "modules").mkdir(parents=True)
+            description = f"Description for {name}."
+            (folder / "SKILL.md").write_text(
+                f"---\nname: {name}\ndescription: {description}\n---\n"
+                f"# {name}\nRead AGENT.md and follow the workflow.\n",
+                encoding="utf-8",
+            )
+            (folder / "modules" / "module.md").write_text(f"# Module for {name}\n", encoding="utf-8")
+
+    def test_install_verify_and_idempotency(self):
+        result = muse_skill_installer.install(self.root, self.workspace)
+        self.assertFalse(result["idempotent"])
+        self.assertEqual(len(result["skills"]), 4)
+        verified = muse_skill_installer.verify(self.root, self.workspace)
+        self.assertTrue(verified["filesystem_verified"])
+        for skill in muse_skill_installer.SKILL_NAMES:
+            target = self.workspace / "custom-skills" / skill
+            self.assertTrue((target / "skill.yaml").is_file())
+            self.assertIn('category: "Work and knowledge"', (target / "skill.yaml").read_text())
+            self.assertIn("Studio root:", (target / "SKILL.md").read_text())
+            self.assertTrue((target / "modules" / "module.md").is_file())
+        again = muse_skill_installer.install(self.root, self.workspace)
+        self.assertTrue(again["idempotent"])
+        self.assertIsNone(again["transaction"])
+
+    def test_replace_requires_flag_and_rollback_restores_previous(self):
+        first = muse_skill_installer.install(self.root, self.workspace)
+        skill = muse_skill_installer.SKILL_NAMES[0]
+        source = self.root / "skills" / skill / "SKILL.md"
+        source.write_text(
+            f"---\nname: {skill}\ndescription: Updated description.\n---\n# Updated\n",
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(ValueError, "use --replace"):
+            muse_skill_installer.install(self.root, self.workspace)
+        replaced = muse_skill_installer.install(self.root, self.workspace, replace=True)
+        target = self.workspace / "custom-skills" / skill
+        self.assertIn("Updated description", (target / "skill.yaml").read_text())
+        rollback = muse_skill_installer.rollback(replaced["transaction"], self.workspace)
+        self.assertTrue(rollback["rolled_back"])
+        self.assertIn(f"Description for {skill}", (target / "skill.yaml").read_text())
+        self.assertTrue(first["transaction"])
+
+    def test_rollback_first_install_removes_only_unchanged_install(self):
+        result = muse_skill_installer.install(self.root, self.workspace)
+        target = self.workspace / "custom-skills" / muse_skill_installer.SKILL_NAMES[0]
+        target.joinpath("local-note.md").write_text("do not delete silently")
+        with self.assertRaisesRegex(ValueError, "refusing rollback"):
+            muse_skill_installer.rollback(result["transaction"], self.workspace)
+
+    def test_dry_run_writes_nothing(self):
+        result = muse_skill_installer.install(self.root, self.workspace, dry_run=True)
+        self.assertTrue(result["dry_run"])
+        self.assertFalse(result["writes_performed"])
+        self.assertFalse((self.workspace / "custom-skills").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

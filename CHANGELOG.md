@@ -36,3 +36,13 @@
 - Fix strict CLI video ID parsing and remove unrelated action flag from checkpoint/rollback. Add symlink checks to local state reads.
 - Add deterministic ZIP builder, strict extraction checks, new-workspace installer, cross-module stills RC check, local job recovery records, selected-file migration inventory.
 - Add dependency registry, Muse acceptance kit and opt-in CI. No live service integrations or automated production migration.
+
+
+## v1.1.0-rc.2 (M7 corrective release)
+- Add docs/V1.1_RELEASE_SCOPE.md to checksums.sha256; all tracked source files are now represented.
+- Make release verification distinguish exact ZIP bundles from Git checkouts. Git mode checks manifest hashes and exact tracked-file parity while excluding .git metadata and untracked workspace artefacts from release payloads.
+- Validate the Git tracked-file inventory before building a deterministic release archive.
+- Add a Muse native skill installer for all four master skills, including dry-run, idempotency, backup on explicit replacement, filesystem verification and hash-guarded rollback. Native muse.skill_search discoverability still requires a Muse acceptance check.
+- Harden media_probe.py with argparse, readable usage/errors and a real-media test.
+- Add nine focused RC2 tests. The expected full suite is 68; rerun it in Muse before promotion.
+- Remain a release candidate. No channel config, credentials, external writes, cron activation or production migration.

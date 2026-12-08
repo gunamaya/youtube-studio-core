@@ -1,14 +1,14 @@
-# YouTube Studio Core v1.1.0-rc.1 — Muse starter kit
+# YouTube Studio Core v1.1.0-rc.2 — Muse starter kit
 A clean-room, channel-agnostic operating system for a new Muse account. Start with **SETUP_PROMPT.md**. No old account identifiers, credentials, channel IP, or third-party skill copies are required. Owner chooses channel and budget. Default: zero paid spending, no external writes, no cron.
 
 ## Development status
-Release candidate 1, not a stable release. See CHANGELOG.md and ROADMAP.md. Fresh installs use manifest schema 2; v1.0 episodes require an explicit migration plan. No live Muse integration or production migration has been tested.
+Release candidate 2, not a stable release. See docs/RC2_RELEASE_NOTES.md for corrective changes. See CHANGELOG.md and ROADMAP.md. Fresh installs use manifest schema 2; v1.0 episodes require an explicit migration plan. No live Muse integration or production migration has been tested.
 
 ## Quick start
 1. Upload this ZIP to the new Muse account. Paste SETUP_PROMPT.md into its chat.
-2. Extract into a fresh workspace directory (e.g. `~/workspace/youtube-studio-core`); run `python3 tools/studio.py doctor`, `python3 -m unittest discover -s tests -v`, and `python3 tools/studio.py verify` from the extracted root. Verify before edits.
+2. Extract into a fresh workspace directory (e.g. `~/workspace/youtube-studio-core`); run `python3 tools/release_tools.py verify .` first, then `python3 tools/studio.py doctor`, `python3 -m unittest discover -s tests -v`, and `python3 tools/studio.py verify`. The release verifier supports both exact ZIP bundles and Git checkouts.
 3. Copy `config/channel.example.json` to `config/channel.json`, fill it with owner-confirmed facts, and run `python3 tools/studio.py check-config`. Do not invent niche or channel ID.
-4. Register the four SKILL.md entrypoints using Muse's actual custom skill mechanism; if unavailable, use the router in `AGENT.md` and persistent workspace files. Do not assume a Claude/Codex install command works.
+4. Run `python3 tools/muse_skill_installer.py install --dry-run`, inspect the target, then install and verify the four skills in `~/workspace/custom-skills`. Use Muse's `muse.skill_search` to verify native discoverability; filesystem verification alone is not sufficient. Use `--replace` only with owner approval.
 5. Run `python3 tools/studio.py new pilot-001` then `python3 tools/studio.py status pilot-001`. Follow `workflows/LIFECYCLE.md`. Approve styleframes and a small pilot before full production. Connect YouTube read-only only with owner authorization.
 
 ## What works locally
@@ -42,4 +42,7 @@ See `workflows/MILESTONE4.md` for resumable FFmpeg split-pass rendering, scene-b
 Read `workflows/MILESTONE5.md` for selecting an original Anime Storytelling, Science Explainer or Documentary pack, filling a creative brief, validating a beat plan, mapping scene order to M4 and recording pilot/styleframe review. `tools/pack_check.py` is a planning helper, not a new skill, renderer or publishing gate. Existing profile IDs remain unchanged. Documentary is optional within general-explainer. See `packs/` for workflow, prompt patterns, brief and QA rubric. Actual media, source truth, rights, human consent and creative quality still require review.
 
 ## M6 release candidate
-Start with `docs/MUSE_ACCEPTANCE.md` and `workflows/MILESTONE6.md`. Verify the trusted ZIP SHA-256 before extracting into a new workspace. The RC adds safe reproducible packaging, a cross-module FFmpeg acceptance check, local recovery records, selected-file migration inventory, dependency registry and opt-in CI. Local checks do not authenticate owner consent; no live write adapter. Do not install over a production workspace or deploy a development branch. M7 actual Muse validation is required before stable promotion.
+Start with `docs/MUSE_ACCEPTANCE.md` and `workflows/MILESTONE6.md`. Verify the trusted ZIP SHA-256 before extracting into a new workspace. The RC adds safe reproducible packaging, a cross-module FFmpeg acceptance check, local recovery records, selected-file migration inventory, dependency registry and opt-in CI. Local checks do not authenticate owner consent; no live write adapter. Do not install over a production workspace or deploy a development branch.
+
+## v1.1.0-rc.2 corrective release
+Read `docs/RC2_RELEASE_NOTES.md`. RC2 fixes the missing release-scope checksum, makes release verification aware of Git tracked files while keeping ZIP verification strict, adds a backup-capable Muse native skill installer, and hardens the media probe CLI. The nine new RC2 tests bring the expected full suite to 68 when Git and ffprobe are present. Re-run the full suite and M7 acceptance in Muse; do not infer stable readiness from the RC1 report.
