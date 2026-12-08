@@ -1,0 +1,19 @@
+# Milestone 2: additive core modules
+
+Development only. These tools are not automatically invoked by the legacy lifecycle; use in shadow validation first. They do not grant publish permission or change existing manifests. One orchestrator / one writer per workspace. Never use a development branch in live production.
+
+## Read-only YouTube gateway
+`python3 tools/youtube_gateway.py whoami --data-attempts 20 --analytics-attempts 10`
+`video --video-id VIDEO_ID` and `analytics --start YYYY-MM-DD --end YYYY-MM-DD` accept the same budget flags. Verify Muse's installed vault helper and authorized provider/host bindings first. Channel ID comes from local config; requests verify authenticated identity before reading owned video or analytics. Data and analytics attempt counters persist in local state; numbers are owner-configured conservative limits, NOT Google's project quotas. UTC reset is a local budget policy only. GET retries at most twice for 429, selected 5xx and network failures; 401/403 stop. Manual Studio fallback remains required if auth is blocked. Empty analytics is NO_ROWS, not zero. No write endpoints. Do not log tokens or transport exception bodies. Live Muse adapter not tested.
+
+## Provenance
+Place metadata JSON and immutable asset files inside the episode. Run `python3 tools/provenance.py register EPISODE record.json`. Required fields: id, path, kind, provider, model, model_version, prompt, rights, rights_status (cleared/unknown/restricted), revision, scenes (list of scene IDs), references (list), created_at (automatically added if absent). Voice also requires voice_id, script_sha256, timing_source (measured/estimated/UNKNOWN), duration_seconds. Record UNKNOWN where not exposed; never fabricate. Optional fields (negative_prompt, seed, voice settings, provider reference, license evidence, timestamps) are preserved. New ledger `provenance.v2.json` leaves legacy assets.json intact. Use new files for revisions. `python3 tools/provenance.py coverage EPISODE scene-plan.json` checks explicit selected revisions, hashes, rights and image/voice coverage. Example plan: `{"scenes":["s1"],"selected":[["image-1","1"],["voice-1","1"]]}`. This initial coverage policy is for narrated stills; other formats require a separate validated profile policy. REVIEW_UNKNOWN requires review, not automatic approval. Rights claims are supplied metadata, not independent license verification.
+
+## Canon / fact index
+Prepare JSON with sources `[{"id":"chapter","path":"source.txt"}]` and locks containing entity, field, value, scope, source_id, start_line, end_line, quote (exact substring of the cited text range). `python3 tools/canon_index.py build EPISODE canon-spec.json` produces `canon.index.json`. `python3 tools/canon_index.py search EPISODE "hero cloak"` returns lexical matches and conflicts, refusing changed source files. Review every conflict before script lock. The index does not infer facts or check semantic entailment of a quote. Local UTF-8 text only, manually curated locks; chapter import/OCR and cross-episode retrieval are deferred.
+
+## Action binding
+`tools/action_intent.py` exposes `intent`, `receipt`, and `check` for exact channel, package fingerprint, action, video ID, normalized schedule time, payload hash, owner reference and expiry. The returned record is expressly UNVERIFIED_LOCAL_RECORD; check never authorizes an external write. Use only real owner consent, verified through a trusted runtime. Existing preflight remains in force. No upload/publish adapter yet; no claims of authenticated approval or live reconciliation.
+
+## Acceptance
+Run `python3 -m unittest discover -s tests -v`, including existing lifecycle and actual FFmpeg smoke test. New tests use mocked transport / synthetic fixtures; no external writes. Before adoption, run a pinned, separate Muse workspace with its own channel credentials and a shadow episode, compare hashes, and roll back to previous pin if any regression occurs.

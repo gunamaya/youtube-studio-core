@@ -1,0 +1,27 @@
+test_action_specific_and_stale_approval (test_lifecycle.LifecycleTest.test_action_specific_and_stale_approval) ... ok
+test_quote_conflict_search_and_stale (test_milestone2.CanonTests.test_quote_conflict_search_and_stale) ... ok
+test_401_stops_and_no_second_request (test_milestone2.GatewayTests.test_401_stops_and_no_second_request) ... ok
+test_403_no_retry (test_milestone2.GatewayTests.test_403_no_retry) ... ok
+test_budget_persists_and_refuses (test_milestone2.GatewayTests.test_budget_persists_and_refuses) ... ok
+test_mismatch_stops_before_data_read (test_milestone2.GatewayTests.test_mismatch_stops_before_data_read) ... ok
+test_reject_foreign_video (test_milestone2.GatewayTests.test_reject_foreign_video) ... ok
+test_transient_retry_and_empty_analytics (test_milestone2.GatewayTests.test_transient_retry_and_empty_analytics) ... ok
+test_intent_binds_exact_payload_and_expiry (test_milestone2.IntentTests.test_intent_binds_exact_payload_and_expiry) ... ok
+test_coverage_and_legacy_preservation (test_milestone2.ProvenanceTests.test_coverage_and_legacy_preservation) ... ok
+test_rights_unknown_blocks (test_milestone2.ProvenanceTests.test_rights_unknown_blocks) ... ok
+test_two_scene_mp4 (test_render.RenderTest.test_two_scene_mp4) ... ok
+test_assets_hash (test_studio.CoreTests.test_assets_hash) ... ok
+test_config (test_studio.CoreTests.test_config) ... ok
+test_continuity (test_studio.CoreTests.test_continuity) ... ok
+test_paths (test_studio.CoreTests.test_paths) ... ok
+test_qa (test_studio.CoreTests.test_qa) ... ok
+test_release_identity (test_studio.CoreTests.test_release_identity) ... ok
+test_stale (test_studio.CoreTests.test_stale) ... ok
+test_migration_is_readonly_until_apply_and_drops_old_approval (test_v11.UpgradeTests.test_migration_is_readonly_until_apply_and_drops_old_approval) ... ok
+test_qa_artifact_and_master_binding (test_v11.UpgradeTests.test_qa_artifact_and_master_binding) ... ok
+test_stage_sequence (test_v11.UpgradeTests.test_stage_sequence) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 18.529s
+
+OK

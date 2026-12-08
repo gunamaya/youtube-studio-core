@@ -28,3 +28,6 @@ Python 3.10+ stdlib: package checksum verification, runtime doctor, config valid
 No promise of viral growth or premium aesthetics. Technical pass does not mean creative approval. This release is a tested local starter kit, not a verified installation in a new Muse environment.
 
 Optional convenience bootstrap: `bash setup.sh` from the extracted root performs verification, doctor and tests and copies a blank channel config only if absent. It does not install dependencies or register skills. For actual releases, inspect fingerprint with `python3 tools/studio.py fingerprint pilot-001`; once the owner explicitly authorizes an exact version and action and enables external writes in config, record via `approve ... --action upload_private --fingerprint HASH --owner-reference OWNER_MESSAGE_REFERENCE`. Then run matching `preflight`; it cannot publish. See TEST_REPORT.md for offline verification.
+
+## Milestone 2 additions
+See [workflows/MILESTONE2.md](workflows/MILESTONE2.md) for the optional read-only gateway, provenance v2, canon index and action-intent helpers. These are additive shadow-test modules, not wired-in release gates. No write adapter or trusted owner authentication is included. The original v1.1-dev lifecycle remains compatible.

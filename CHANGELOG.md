@@ -7,3 +7,10 @@
 - Add read-only manifest migration planner and explicit hash-checked apply with a non-overwriting legacy backup. Old approval records do not carry into active state; QA and package stages must be revalidated.
 - Block scheduling preflight for non-private videos or past release times.
 - Expand local tests from 9 to 12; no live Muse/YouTube tests.
+
+## Milestone 2 (development)
+- Added optional GET-only YouTube gateway, local attempt budgets, identity checks, retry and redacted audit.
+- Added additive scene/revision provenance ledger and coverage reports.
+- Added source-anchored local canon index and conflict search.
+- Added exact-action intent and expiring local receipt helpers; no write authorization.
+- Added offline tests and shadow adoption runbook. Legacy lifecycle is unchanged; live Muse and YouTube tests remain pending.
