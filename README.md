@@ -8,7 +8,7 @@ Release candidate 3, not a stable release. See docs/RC3_RELEASE_NOTES.md and doc
 1. Upload this ZIP to the new Muse account. Paste SETUP_PROMPT.md into its chat.
 2. Extract into a fresh workspace directory (e.g. `~/workspace/youtube-studio-core`); run `python3 tools/release_tools.py verify .` first, then `python3 tools/studio.py doctor`, `python3 -m unittest discover -s tests -v`, and `python3 tools/studio.py verify`. The release verifier supports both exact ZIP bundles and Git checkouts.
 3. Copy `config/channel.example.json` to `config/channel.json`, fill it with owner-confirmed facts, and run `python3 tools/studio.py check-config`. Do not invent niche or channel ID.
-4. Run `python3 tools/muse_skill_installer.py install --dry-run`, inspect the target, then install and verify the four skills in `~/workspace/custom-skills`. Use Muse's `muse.skill_search` to verify native discoverability; filesystem verification alone is not sufficient. Use `--replace` only with owner approval.
+4. Run `python3 tools/muse_skill_installer.py install --dry-run` against the active target. If the target is empty, install and verify the four skills. If an existing skill differs, stop at the `replace_requires_approval` preview; do not use `--replace` on an active workspace without explicit owner approval. Exercise replacement and rollback in a separate temporary workspace. Use Muse's `muse.skill_search` to verify native discoverability; filesystem verification alone is not sufficient.
 5. Run `python3 tools/studio.py new pilot-001` then `python3 tools/studio.py status pilot-001`. Follow `workflows/LIFECYCLE.md`. Approve styleframes and a small pilot before full production. Connect YouTube read-only only with owner authorization.
 
 ## What works locally
