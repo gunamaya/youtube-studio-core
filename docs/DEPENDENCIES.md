@@ -1,6 +1,6 @@
 # Dependency and licensing registry — RC1
 
-No third-party skill source, models, fonts, voices, sample footage or runtime binaries are bundled. Code/templates here were authored for this project; owner retains control of repository access and should decide redistribution terms separately. Registry is informational, not legal clearance for a particular output.
+No third-party skill source, models, fonts, voices, sample footage or runtime binaries are bundled. Review redistribution terms separately for Core and the shared contracts in `docs/contracts/`. This registry does not grant redistribution rights or clear a particular output.
 
 | Dependency | Scope | Pin/verification | License/source | Status |
 |---|---|---|---|---|
@@ -12,4 +12,4 @@ No third-party skill source, models, fonts, voices, sample footage or runtime bi
 | Muse credential helper / providers | Optional | verify actual environment and method signatures | platform/provider terms | Unknown until Muse check |
 | GitHub Actions checkout | CI only | SHA-pinned | MIT, https://github.com/actions/checkout | Workflow prepared; not run here |
 
-Before use, record version, origin URL, license evidence, applicable commercial restrictions, owner authorization and observed costs. UNKNOWN means blocked for redistribution or new adoption. Existing dependencies may remain in isolated account-specific pipelines if their owner has verified rights. No Lemo/opuscar materials are redistributed. No paid service without explicit approval. Asset-level rights are separate from dependency licenses.
+Before use, record version, origin URL, license evidence, applicable commercial restrictions, owner authorization and observed costs. UNKNOWN means blocked for redistribution or new adoption. Existing dependencies may remain in isolated account-specific pipelines if their owner has verified rights. No paid service without explicit approval. Asset-level rights are separate from dependency licenses.

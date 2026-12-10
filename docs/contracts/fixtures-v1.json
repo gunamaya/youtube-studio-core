@@ -1,0 +1,9 @@
+{
+  "versions": [{"offered":["2.0","1.0"],"selected":"1.0"},{"offered":["2.0","1.1"],"selected":null}],
+  "hash_vectors": [{"payload":{"z":"é","a":[true,null,2]},"sha256":"1bcdb8dd63eaa7bdb54ba56be1bb93b7f1d3f510e608d60f0c5d68a25969f31f"}],
+  "scope_vectors": [{"principal":"tenant-a","requested":"tenant-a","match":true},{"principal":"tenant-a","requested":"tenant-b","match":false}],
+  "outcome_vectors": [{"state":"PARTIAL","external_outcome":"CONFIRMED","reconcile":false},{"state":"UNKNOWN","external_outcome":"UNKNOWN","reconcile":true}],
+  "bad_digests": ["","abc","ABCDEF"],
+  "additive_fields": {"display_hint":"synthetic-only"},
+  "grant_vectors": [{"envelope":{"schema_version":"1.0","tenant_id":"tenant-a","producer_id":"agent-a","operation":"render","mission_id":"m","domain_job_id":"j","trace_id":"t","idempotency_key":"key","grant_ref":"g","payload":{},"payload_sha256":"44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"},"intent_sha256":"f4e5e4b7555e97bfd9843fa080ffb5f0e3796b409a72c7193304fc5616f5936d"}]
+}

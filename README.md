@@ -1,4 +1,6 @@
-# YouTube Studio Core v1.1.0-rc.4 — Muse starter kit
+# YouTube Studio Core 1.2.0-dev.m1 — offline development
+
+This local candidate adds contract validation and capability eligibility only. It is not a release or a replacement for RC4. See [contract v1](docs/contracts/v1.md) and [M1 offline usage](docs/M1_OFFLINE.md). The RC4 history and operating instructions below remain reference material.
 A clean-room, channel-agnostic operating system for a new Muse account. Start with **SETUP_PROMPT.md**. No old account identifiers, credentials, channel IP, or third-party skill copies are required. Owner chooses channel and budget. Default: zero paid spending, no external writes, no cron.
 
 ## Development status
@@ -23,7 +25,7 @@ Python 3.10+ stdlib: package checksum verification, runtime doctor, config valid
 - `templates/`, `schemas/`: contracts and evidence records
 - `dashboard/`: local HTML viewer (select a status JSON file, no remote traffic)
 - `tests/`: offline regression tests
-- `SOURCE_MAP.md`: audit-derived design decisions and external documentation
+- `SOURCE_MAP.md`: design decisions and public references
 
 No promise of viral growth or premium aesthetics. Technical pass does not mean creative approval. This release is a tested local starter kit, not a verified installation in a new Muse environment.
 
