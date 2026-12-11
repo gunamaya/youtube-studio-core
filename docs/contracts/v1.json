@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0",
+  "supported_versions": ["1.0"],
+  "objects": ["envelope", "grant_ref", "artifact_ref", "receipt", "capability", "identity_projection"],
+  "canonicalization": "UTF-8 sorted-key JSON, no floats/duplicate keys/surrogate characters",
+  "idempotency_scope": ["tenant_id", "producer_id", "operation", "idempotency_key"],
+  "unknown_external_outcome": "reconcile_before_retry",
+  "owner_authentication": "out_of_band; local schema matching is not authentication"
+}

@@ -147,5 +147,19 @@ def render(plan_file, output, cache_dir):
 
 
 if __name__=='__main__':
-    ap=argparse.ArgumentParser();ap.add_argument('plan');ap.add_argument('output');ap.add_argument('--cache',required=True);a=ap.parse_args()
-    print(json.dumps(render(a.plan,a.output,a.cache),indent=2))
+    ap = argparse.ArgumentParser()
+    ap.add_argument('plan')
+    ap.add_argument('output')
+    ap.add_argument('--cache', required=True)
+    ap.add_argument('--render-contract', choices=['1.0'], help='opt in to the offline versioned renderer')
+    ap.add_argument('--assembly-only', action='store_true', help='reuse verified layers; never rebuild them')
+    a = ap.parse_args()
+    if a.render_contract:
+        from render_contract import render as render_versioned
+
+        result = render_versioned(a.plan, a.output, a.cache, assembly_only=a.assembly_only)
+    else:
+        if a.assembly_only:
+            ap.error('--assembly-only requires --render-contract 1.0')
+        result = render(a.plan, a.output, a.cache)
+    print(json.dumps(result, indent=2))

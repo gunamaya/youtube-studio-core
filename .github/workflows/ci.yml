@@ -34,7 +34,7 @@ jobs:
           python3 tools/release_tools.py verify .
           python3 tools/studio.py verify
           python3 -m unittest discover -s tests -v 2>&1 | tee /tmp/studio-ci.log
-          grep -Eq '^Ran 74 tests in ' /tmp/studio-ci.log
+          grep -Eq '^Ran 116 tests in ' /tmp/studio-ci.log
           grep -qx 'OK' /tmp/studio-ci.log
       - name: Release reproducibility
         run: |
@@ -46,5 +46,5 @@ jobs:
           set -o pipefail
           python3 tools/release_tools.py verify .
           bash setup.sh 2>&1 | tee /tmp/studio-setup.log
-          grep -Eq '^Ran 74 tests in ' /tmp/studio-setup.log
+          grep -Eq '^Ran 116 tests in ' /tmp/studio-setup.log
           grep -qx 'OK' /tmp/studio-setup.log
