@@ -56,7 +56,11 @@
 - Remain a release candidate. No channel config, credentials, external writes, cron activation or production migration.
 
 ## v1.1.0-rc.4 (M7 corrective release)
-- Fix the release builder syntax error and verify each installed Muse skill's source metadata in regression tests.
+- Fix the release builder syntax error and check each installed Muse skill's title and header in regression tests.
 - Add a release CI gate for checksum verification, the 72-test suite, reproducible builds and a clean install.
-- Document FFmpeg and ffprobe 6.1.1 as the tested minimum for local rendering and media QA. The runtime doctor reports older installed versions.
+
+## Unreleased — RC4 follow-up
+- Document FFmpeg and ffprobe 6.1.1 as the lowest verified passing version for local rendering and media QA. The runtime doctor rejects older versions.
+- Add `python3 tools/release_tools.py regenerate-checksums` to regenerate the manifest from Git-tracked files.
+- Add regression tests for both commands. The follow-up suite has 74 tests.
 - Fresh-Muse acceptance and the Muse FFmpeg version remain UNKNOWN.

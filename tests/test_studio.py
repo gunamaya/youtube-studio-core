@@ -1,7 +1,42 @@
-import sys,tempfile,unittest,json,subprocess,shutil
+import sys,tempfile,unittest,json,subprocess,shutil,os
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'tools'))
 import studio
+
+
+class DoctorTests(unittest.TestCase):
+    def test_media_version_floor(self):
+        cases = [
+            ("4.4.2", "6.1.1", "ffmpeg 4.4.2"),
+            ("6.1.1", "6.1.1-3ubuntu5", None),
+            ("6.1.1", "6.1.0", "ffprobe 6.1.0"),
+            ("N-123456-gabcdef", "6.1.1", "unrecognized ffmpeg version"),
+        ]
+        with tempfile.TemporaryDirectory() as folder:
+            for ffmpeg, ffprobe, error in cases:
+                with self.subTest(ffmpeg=ffmpeg, ffprobe=ffprobe):
+                    for name, version in (("ffmpeg", ffmpeg), ("ffprobe", ffprobe)):
+                        executable = Path(folder) / name
+                        executable.write_text(f"#!/bin/sh\nprintf '%s\\n' '{name} version {version}'\n")
+                        executable.chmod(0o755)
+                    result = subprocess.run(
+                        [sys.executable, studio.__file__, "doctor"],
+                        env={**os.environ, "PATH": folder},
+                        capture_output=True, text=True, check=False,
+                    )
+                    if error:
+                        self.assertEqual(result.returncode, 2)
+                        self.assertIn(error, result.stderr)
+                        if not error.startswith("unrecognized"):
+                            self.assertIn("below the tested minimum 6.1.1", result.stderr)
+                    else:
+                        self.assertEqual(result.returncode, 0, result.stderr)
+                        self.assertEqual(result.stderr, "")
+                        executables = json.loads(result.stdout)["executables"]
+                        self.assertEqual(executables["ffmpeg"], str(Path(folder) / "ffmpeg"))
+                        self.assertEqual(executables["ffprobe"], str(Path(folder) / "ffprobe"))
+
+
 class CoreTests(unittest.TestCase):
  def setUp(self):
     self.t=tempfile.TemporaryDirectory();self.r=Path(self.t.name);self.old=studio.ROOT;studio.ROOT=self.r
