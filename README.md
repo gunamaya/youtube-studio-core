@@ -1,10 +1,11 @@
-# YouTube Studio Core 1.2.0-dev.m1 — offline development
+# YouTube Studio Core 1.2.0-dev.m2m3 — offline development
 
-This local candidate adds contract validation and capability eligibility only. It is not a release or a replacement for RC4. See [contract v1](docs/contracts/v1.md) and [M1 offline usage](docs/M1_OFFLINE.md). The RC4 history and operating instructions below remain reference material.
+This development candidate adds [contract validation and capability eligibility](docs/M1_OFFLINE.md), an [opt-in render adapter](docs/M2_OFFLINE.md) and a [local workflow queue](docs/M3_OFFLINE.md). The [shared contract](docs/contracts/v1.md) is mirrored in this checkout.
 A clean-room, channel-agnostic operating system for a new Muse account. Start with **SETUP_PROMPT.md**. No old account identifiers, credentials, channel IP, or third-party skill copies are required. Owner chooses channel and budget. Default: zero paid spending, no external writes, no cron.
 
 ## Development status
-Release candidate 4, not a stable release. RC3 did not pass acceptance. Read the RC4 section below. See docs/RC3_RELEASE_NOTES.md and docs/MUSE_ACCEPTANCE_RC3.md. The RC2 Muse acceptance run found two release blockers: stale SHA-256 entries and a non-Git archive-builder regression. RC3 addresses both and clarifies safe skill replacement. Fresh installs use manifest schema 2; v1.0 episodes require an explicit migration plan. A production pilot remains deferred.
+
+`VERSION` identifies this offline development build on the 1.2.0-dev line. The v1.1.0 RC sections below document earlier release candidates. Fresh installs use manifest schema 2. Migrating v1.0 episodes requires an explicit plan. The status of live Muse and provider acceptance for this build is UNKNOWN.
 
 ## Quick start
 1. Upload this ZIP to the new Muse account. Paste SETUP_PROMPT.md into its chat.
@@ -27,7 +28,7 @@ Python 3.10+ stdlib: package checksum verification, runtime doctor, config valid
 - `tests/`: offline regression tests
 - `SOURCE_MAP.md`: design decisions and public references
 
-No promise of viral growth or premium aesthetics. Technical pass does not mean creative approval. This release is a tested local starter kit, not a verified installation in a new Muse environment.
+No promise of viral growth or premium aesthetics. Technical pass does not mean creative approval. This development build has local test coverage. Installation in a new Muse environment is UNKNOWN.
 
 Optional convenience bootstrap: `bash setup.sh` from the extracted root performs verification, doctor and tests and copies a blank channel config only if absent. It does not install dependencies or register skills. For actual releases, inspect fingerprint with `python3 tools/studio.py fingerprint pilot-001`; once the owner explicitly authorizes an exact version and action and enables external writes in config, record via `approve ... --action upload_private --fingerprint HASH --owner-reference OWNER_MESSAGE_REFERENCE --expires-at ISO_8601_WITH_OFFSET`. Then run matching `preflight`; it cannot publish. See TEST_REPORT.md for offline verification.
 

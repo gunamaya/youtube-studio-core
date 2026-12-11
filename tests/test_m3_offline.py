@@ -331,7 +331,9 @@ class WorkflowTest(unittest.TestCase):
             with closing(sqlite3.connect(self.path, timeout=0)) as sql:
                 with self.assertRaises(sqlite3.OperationalError) as busy:
                     sql.execute('BEGIN IMMEDIATE')
-                self.assertEqual(busy.exception.sqlite_errorcode, sqlite3.SQLITE_BUSY)
+                self.assertEqual(str(busy.exception), 'database is locked')
+                if hasattr(sqlite3, 'SQLITE_BUSY'):
+                    self.assertEqual(busy.exception.sqlite_errorcode, sqlite3.SQLITE_BUSY)
             revoke_entered.set()
             revoker.revoke_grant('grant')
             return revoker.get(job)['state']

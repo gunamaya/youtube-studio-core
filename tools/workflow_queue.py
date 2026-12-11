@@ -197,8 +197,13 @@ class WorkflowQueue:
                 return
             except sqlite3.OperationalError as exc:
                 # Switching journal mode can return BUSY before the connection's busy timer.
-                if (getattr(exc, 'sqlite_errorcode', None) != sqlite3.SQLITE_BUSY
-                        or time.monotonic() >= deadline):
+                error_code = getattr(exc, 'sqlite_errorcode', None)
+                if error_code is None:
+                    # Python 3.10 exposes the SQLite message but no result code.
+                    busy = str(exc) == 'database is locked'
+                else:
+                    busy = error_code == sqlite3.SQLITE_BUSY
+                if not busy or time.monotonic() >= deadline:
                     raise
                 time.sleep(0.01)
 

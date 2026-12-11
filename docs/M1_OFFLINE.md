@@ -6,4 +6,4 @@
 
 This checkout mirrors the shared contract and fixture vectors under `docs/contracts/`. Core does not import another service's runtime code. Before promoting another version, compare the mirror to the canonical files and run both consumers' test suites. Production skills and packs are unchanged.
 
-Run `python3 -B -m unittest discover -s tests -v`. The local candidate is labeled `1.2.0-dev.m1`; never install this package on operational agents under M1 offline scope.
+Run `python3 -B -m unittest discover -s tests -v`. M1 names the contract and capability work included in this checkout. See [VERSION](../VERSION) for the package version. Use this package only in isolated development environments.
