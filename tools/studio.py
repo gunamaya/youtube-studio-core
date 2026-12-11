@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Local, single-writer studio state machine. No network or external writes."""
-import argparse, datetime as dt, hashlib, json, os, re, shutil, sys, tempfile
+import argparse, datetime as dt, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 from zoneinfo import ZoneInfo
 ROOT=Path(__file__).resolve().parents[1]
 SCHEMA_VERSION=2
+MIN_FFMPEG_VERSION = (6, 1, 1)
 STAGES={'research':['opportunity.md'],'brief':['brief.md','packaging.md'],'script':['script.md','continuity.json','script-approval.md'],'direction':['design.md','storyboard.md','styleframe-approval.md'],'audio':['audio-plan.md'],'assets':['asset-review.md','assets.json'],'render':['master.mp4','render-log.md'],'qa':['qa.json'],'package':['release.json','thumbnail.png','captions.srt']}
 GATES='accuracy sync captions safe_zones overlap render_integrity audio rights'.split()
 WEIGHTS=dict(art_direction=20,storytelling=20,illustration=15,motion=15,presentation=10,hook_pacing=10,composition=10)
@@ -103,6 +104,30 @@ def fingerprint(p,m,c):
     current(p,m);require(set(m['completed'])==set(STAGES),'package incomplete');continuity(p);assets(p);qa(p,c);release(p,c)
     return hashlib.sha256(json.dumps({'evidence':m['completed'],'config':c},sort_keys=True).encode()).hexdigest()
 def out(obj):print(json.dumps(obj,indent=2,ensure_ascii=False))
+
+
+def check_media_versions(executables):
+    minimum = ".".join(map(str, MIN_FFMPEG_VERSION))
+    for name in ("ffmpeg", "ffprobe"):
+        path = executables[name]
+        if path is None:
+            continue
+        try:
+            result = subprocess.run([path, "-version"], capture_output=True, text=True,
+                                    check=True, timeout=5)
+        except (OSError, subprocess.SubprocessError) as exc:
+            raise ValueError(f"cannot check {name} version at {path}: {exc}") from exc
+        version_line = result.stdout.partition("\n")[0]
+        match = re.match(
+            rf"{name} version n?(\d+)\.(\d+)(?:\.(\d+))?(?=[\s.-]|$)", version_line
+        )
+        require(match, f"unrecognized {name} version at {path}: {version_line!r}")
+        version = tuple(int(part or 0) for part in match.groups())
+        require(version >= MIN_FFMPEG_VERSION,
+                f"{name} {'.'.join(map(str, version))} at {path} is below the tested minimum "
+                f"{minimum}. Install FFmpeg and ffprobe {minimum} or newer for local rendering.")
+
+
 def main():
     a=argparse.ArgumentParser();sub=a.add_subparsers(dest='cmd',required=True)
     for k in ['doctor','verify','check-config']:sub.add_parser(k)
@@ -119,7 +144,11 @@ def main():
     s=sub.add_parser('fingerprint');s.add_argument('episode')
     x=a.parse_args()
     if x.cmd=='doctor':
-        out({'python':sys.version.split()[0],'free_bytes':shutil.disk_usage(ROOT).free,'executables':{k:shutil.which(k) for k in ['ffmpeg','ffprobe','node','npm','chromium','google-chrome','git']},'muse_vault_helper':Path('/opt/muse/skills/custom-connector-setup/bin/dynamic_credentials.py').is_file(),'provider_capabilities':'UNKNOWN until tested'});return
+        executables = {name: shutil.which(name) for name in
+                       ('ffmpeg', 'ffprobe', 'node', 'npm', 'chromium', 'google-chrome', 'git')}
+        check_media_versions(executables)
+        out({'python':sys.version.split()[0],'free_bytes':shutil.disk_usage(ROOT).free,'executables':executables,'muse_vault_helper':Path('/opt/muse/skills/custom-connector-setup/bin/dynamic_credentials.py').is_file(),'provider_capabilities':'UNKNOWN until tested'})
+        return
     if x.cmd=='verify':
         n=0
         for line in (ROOT/'checksums.sha256').read_text().splitlines():

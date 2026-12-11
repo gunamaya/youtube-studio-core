@@ -54,3 +54,9 @@
 - Make installer dry-run preview a differing existing skill as replace_requires_approval without writing. Actual replacement still requires the explicit --replace flag; the RC1 active installation must not be overwritten without owner approval.
 - Add four RC3 regression tests for safe source-tree exclusions, rejection of unapproved extras/symlinks, and non-mutating replacement preview. Expected full suite: 72 tests.
 - Remain a release candidate. No channel config, credentials, external writes, cron activation or production migration.
+
+## v1.1.0-rc.4 (M7 corrective release)
+- Fix the release builder syntax error and verify each installed Muse skill's source metadata in regression tests.
+- Add a release CI gate for checksum verification, the 72-test suite, reproducible builds and a clean install.
+- Document FFmpeg and ffprobe 6.1.1 as the tested minimum for local rendering and media QA. The runtime doctor reports older installed versions.
+- Fresh-Muse acceptance and the Muse FFmpeg version remain UNKNOWN.
