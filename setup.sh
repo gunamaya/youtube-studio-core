@@ -10,4 +10,4 @@ if [[ ! -e config/channel.json ]]; then
 else
   echo 'Existing channel config preserved.'
 fi
-printf '%s\n' 'Read SETUP_PROMPT.md. Register skills using actual Muse skill mechanism; no external actions performed.'
+printf '%s\n' 'Read the README offline quick start. Setup did not register skills or perform external actions.'

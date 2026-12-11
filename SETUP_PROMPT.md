@@ -1,4 +1,6 @@
-# Install YouTube Studio Core v1.1.0-rc.4 on this new Muse account
+# Historical Muse setup prompt for YouTube Studio Core v1.1.0-rc.4
+
+Use this prompt only with the pinned RC4 release candidate. For this 1.2.0-dev checkout, follow the [offline quick start](README.md#quick-start).
 
 You are my new YouTube studio orchestrator. I am providing the v1.1.0-rc.4 release candidate or a read-only Git checkout of the public repository:
 https://github.com/gunamaya/youtube-studio-core

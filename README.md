@@ -1,14 +1,14 @@
 # YouTube Studio Core 1.2.0-dev.m2m3 — offline development
 
 This development candidate adds [contract validation and capability eligibility](docs/M1_OFFLINE.md), an [opt-in render adapter](docs/M2_OFFLINE.md) and a [local workflow queue](docs/M3_OFFLINE.md). The [shared contract](docs/contracts/v1.md) is mirrored in this checkout.
-A clean-room, channel-agnostic operating system for a new Muse account. Start with **SETUP_PROMPT.md**. No old account identifiers, credentials, channel IP, or third-party skill copies are required. Owner chooses channel and budget. Default: zero paid spending, no external writes, no cron.
+A clean-room, channel-agnostic operating system for a new Muse account. Start with the offline quick start below. No old account identifiers, credentials, channel IP, or third-party skill copies are required. Owner chooses channel and budget. Default: zero paid spending, no external writes, no cron.
 
 ## Development status
 
 `VERSION` identifies this offline development build on the 1.2.0-dev line. The v1.1.0 RC sections below document earlier release candidates. Fresh installs use manifest schema 2. Migrating v1.0 episodes requires an explicit plan. The status of live Muse and provider acceptance for this build is UNKNOWN.
 
 ## Quick start
-1. Upload this ZIP to the new Muse account. Paste SETUP_PROMPT.md into its chat.
+1. Use an isolated local workspace for this development build.
 2. Extract into a fresh workspace directory (e.g. `~/workspace/youtube-studio-core`); run `python3 tools/release_tools.py verify .` first, then `python3 tools/studio.py doctor`, `python3 -m unittest discover -s tests -v`, and `python3 tools/studio.py verify`. The release verifier supports both exact ZIP bundles and Git checkouts.
 3. Copy `config/channel.example.json` to `config/channel.json`, fill it with owner-confirmed facts, and run `python3 tools/studio.py check-config`. Do not invent niche or channel ID.
 4. Run `python3 tools/muse_skill_installer.py install --dry-run` against the active target. If the target is empty, install and verify the four skills. If an existing skill differs, stop at the `replace_requires_approval` preview; do not use `--replace` on an active workspace without explicit owner approval. Exercise replacement and rollback in a separate temporary workspace. Use Muse's `muse.skill_search` to verify native discoverability; filesystem verification alone is not sufficient.
@@ -50,5 +50,5 @@ Start with `docs/MUSE_ACCEPTANCE.md` and `workflows/MILESTONE6.md`. Verify the t
 ## v1.1.0-rc.3 corrective release
 Read `docs/RC3_RELEASE_NOTES.md` and `docs/MUSE_ACCEPTANCE_RC3.md`. RC3 corrects the stale RC2 checksums, allows only explicitly ignored workspace artefacts during source-tree builds while keeping extracted ZIP verification strict, and improves Muse skill metadata and replacement previews. The four new RC3 regression tests bring the expected full suite to 72 when Git and ffprobe are present. Re-run the complete M7 acceptance in Muse; do not promote to stable based on local tests alone.
 
-## v1.1.0-rc.4 corrective release
-RC4 removes the stray closing brace in `tools/release_tools.py` and fixes per-skill title/header test expectations. No production features are added. The expected suite is still 72 tests. Before sending a pin to Muse, require compilation, all 72 tests, manifest verification, archive build/install and clean setup on that exact commit. Existing RC1 native skill registrations require explicit owner approval for replacement. The standard public-repository CI runner is free; private CI stays opt-in. See `docs/MUSE_ACCEPTANCE_RC4.md`.
+## Historical v1.1.0-rc.4 corrective release
+RC4 removes the stray closing brace in `tools/release_tools.py` and fixes per-skill title/header test expectations. No production features are added. The RC4 suite expected 72 tests on the pinned RC4 revision. This 1.2.0-dev build has 114 tests when Git and FFmpeg/ffprobe are available. Before sending a pin to Muse, require compilation, all 72 tests, manifest verification, archive build/install and clean setup on that exact commit. Existing RC1 native skill registrations require explicit owner approval for replacement. The standard public-repository CI runner is free; private CI stays opt-in. See `docs/MUSE_ACCEPTANCE_RC4.md`.

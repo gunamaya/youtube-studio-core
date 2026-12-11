@@ -9,7 +9,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 from pathlib import Path
 from threading import Event
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'tools'))
 import contract_v1 as v1
@@ -311,6 +311,27 @@ class WorkflowTest(unittest.TestCase):
                     self.assertEqual(row['receipt']['recorded_at_ms'], expiry)
                 else:
                     self.assertEqual((row['attempts'], spent, deadline), (1, 1, expiry - 1 + 5000))
+
+    def test_wal_retry_without_sqlite_error_code(self):
+        db = Mock(spec=sqlite3.Connection)
+        busy = sqlite3.OperationalError('database is locked')
+        self.assertFalse(hasattr(busy, 'sqlite_errorcode'))
+        db.execute.side_effect = [busy, Mock(fetchone=Mock(return_value=('wal',)))]
+
+        with patch.object(w.time, 'sleep') as sleep:
+            w.WorkflowQueue._enable_wal(db)
+            sleep.assert_called_once()
+        self.assertEqual(db.execute.call_count, 2)
+        db.execute.assert_called_with('PRAGMA journal_mode=WAL')
+
+        db.reset_mock()
+        other = sqlite3.OperationalError('attempt to write a readonly database')
+        db.execute.side_effect = other
+        with patch.object(w.time, 'sleep') as sleep, self.assertRaises(sqlite3.OperationalError) as raised:
+            w.WorkflowQueue._enable_wal(db)
+        self.assertIs(raised.exception, other)
+        db.execute.assert_called_once_with('PRAGMA journal_mode=WAL')
+        sleep.assert_not_called()
 
     def test_begin_and_synthetic_revoke_share_the_writer_order(self):
         cached = grant(intent())
