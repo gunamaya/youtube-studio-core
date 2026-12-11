@@ -20,6 +20,7 @@ import studio
 
 LIMIT = 32 * 1024 * 1024
 MANIFEST = "checksums.sha256"
+REQUIRED_FILES = {"VERSION", "setup.sh", "AGENT.md", "tools/studio.py", "tools/release_tools.py"}
 ALLOWED_ROOT = {
     ".gitignore", "VERSION", "AGENT.md", "README.md", "CHANGELOG.md",
     "ROADMAP.md", "SECURITY.md", "SETUP_PROMPT.md", "SOURCE_MAP.md",
@@ -82,7 +83,7 @@ def entries(root):
                        "checksum mismatch: " + name)
         found[name] = digest
     studio.require(
-        {"VERSION", "setup.sh", "AGENT.md", "tools/studio.py", "tools/release_tools.py"} <= set(found),
+        REQUIRED_FILES <= set(found),
         "required release files missing",
     )
     return found
@@ -156,6 +157,30 @@ def tracked_files(root):
     )
     studio.require(result.returncode == 0, "cannot read Git tracked-file inventory")
     return {item.decode("utf-8") for item in result.stdout.split(b"\0") if item}
+
+
+def regenerate_checksums(root):
+    """Regenerate a Git release manifest from the tracked working-tree files."""
+    root = Path(root)
+    git_meta = root / ".git"
+    studio.require(git_meta.exists() and not git_meta.is_symlink(), "Git checkout required")
+    tracked = tracked_files(root)
+    studio.require((REQUIRED_FILES | {MANIFEST}) <= tracked, "required release files missing")
+    names = sorted(tracked - {MANIFEST})
+    studio.require(len({name.casefold() for name in names}) == len(names),
+                   "duplicate checksum entry")
+    rows = []
+    for name in names:
+        allowed(name)
+        path = studio.safe(root, name)
+        studio.require(path.is_file(), "tracked path is not a regular file: " + name)
+        rows.append(f"{studio.digest(path)}  {name}\n")
+    manifest = studio.safe(root, MANIFEST)
+    with tempfile.TemporaryDirectory(dir=root) as temp:
+        candidate = Path(temp) / MANIFEST
+        candidate.write_text("".join(rows), encoding="utf-8")
+        candidate.replace(manifest)
+    return {"checksummed_files": len(rows)}
 
 
 def verify_checkout(root):
@@ -272,6 +297,7 @@ def main():
     sub = parser.add_subparsers(dest="cmd", required=True)
     check = sub.add_parser("verify")
     check.add_argument("root")
+    sub.add_parser("regenerate-checksums", help="regenerate the manifest from Git-tracked files")
     builder = sub.add_parser("build")
     builder.add_argument("output")
     installer = sub.add_parser("install")
@@ -282,6 +308,8 @@ def main():
     try:
         if args.cmd == "verify":
             result = verify(args.root)
+        elif args.cmd == "regenerate-checksums":
+            result = regenerate_checksums(studio.ROOT)
         elif args.cmd == "build":
             result = build(studio.ROOT, args.output)
         else:

@@ -58,6 +58,29 @@ class ReleaseCheckoutTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "tracked files differ"):
             release_tools.verify(self.root)
 
+    @unittest.skipUnless(shutil.which("git"), "git required")
+    def test_regenerate_checksums_uses_tracked_files(self):
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        subprocess.run(["git", "-C", str(self.root), "add", "-A"], check=True)
+        manifest = self.root / release_tools.MANIFEST
+        old = manifest.read_bytes()
+        tracked = self.root / "docs/V1.1_RELEASE_SCOPE.md"
+        tracked.write_text("# revised scope\n", encoding="utf-8")
+        (self.root / "local-report.md").write_text("untracked\n", encoding="utf-8")
+
+        result = release_tools.regenerate_checksums(self.root)
+        refreshed = manifest.read_bytes()
+        self.assertNotEqual(refreshed, old)
+        self.assertNotIn(b"local-report.md", refreshed)
+        self.assertEqual(release_tools.verify(self.root)["files"], result["checksummed_files"] + 1)
+        release_tools.regenerate_checksums(self.root)
+        self.assertEqual(manifest.read_bytes(), refreshed)
+
+        tracked.unlink()
+        with self.assertRaisesRegex(ValueError, "tracked path is not a regular file"):
+            release_tools.regenerate_checksums(self.root)
+        self.assertEqual(manifest.read_bytes(), refreshed)
+
     def test_clean_bundle_remains_strict(self):
         (self.root / "MUSE_ACCEPTANCE_REPORT.md").write_text("local report\n")
         with self.assertRaisesRegex(ValueError, "unexpected or missing"):
