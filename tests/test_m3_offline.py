@@ -479,7 +479,7 @@ class WorkflowTest(unittest.TestCase):
         delivered, = q.deliveries()
         self.assertEqual(delivered['incident_id'], notice['incident_id'])
         self.assertEqual(q.submit(intent(mode='unknown'))['receipt'], receipt)
-        with sqlite3.connect(restored) as sql:
+        with closing(sqlite3.connect(restored)) as sql:
             self.assertEqual(sql.execute('PRAGMA integrity_check').fetchone()[0], 'ok')
             self.assertEqual(sql.execute('PRAGMA journal_mode').fetchone()[0], 'wal')
 
